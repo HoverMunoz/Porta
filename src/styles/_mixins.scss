@@ -1,0 +1,56 @@
+@use 'variables' as *;
+
+@mixin neon-border($color, $width: 1px) {
+  border: $width solid $color;
+  box-shadow: 0 0 6px rgba($color, 0.4), inset 0 0 6px rgba($color, 0.1);
+}
+
+@mixin neon-glow($color, $size: 10px) {
+  text-shadow: 0 0 $size rgba($color, 0.8), 0 0 ($size * 2) rgba($color, 0.4);
+}
+
+@mixin pixel-text {
+  font-family: $font-heading;
+  letter-spacing: 2px;
+  line-height: 1.6;
+}
+
+@mixin glass-effect {
+  background: rgba($bg-card, 0.8);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba($border-color, 0.2);
+}
+
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin responsive($breakpoint) {
+  @if $breakpoint == sm {
+    @media (min-width: $breakpoint-sm) { @content; }
+  } @else if $breakpoint == md {
+    @media (min-width: $breakpoint-md) { @content; }
+  } @else if $breakpoint == lg {
+    @media (min-width: $breakpoint-lg) { @content; }
+  } @else if $breakpoint == xl {
+    @media (min-width: $breakpoint-xl) { @content; }
+  }
+}
+
+@mixin scrollbar {
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: $bg-secondary;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: $primary;
+    border-radius: 4px;
+    &:hover {
+      background: $primary-dark;
+    }
+  }
+}

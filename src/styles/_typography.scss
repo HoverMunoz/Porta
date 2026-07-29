@@ -1,0 +1,71 @@
+@use 'variables' as *;
+
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Share+Tech+Mono&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@font-face {
+  font-family: 'Press Start 2P';
+  font-display: swap;
+  src: local('Press Start 2P');
+}
+
+@font-face {
+  font-family: 'Share Tech Mono';
+  font-display: swap;
+  src: local('Share Tech Mono');
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-display: swap;
+  src: local('Inter');
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: $font-heading;
+  color: $text-primary;
+}
+
+h1 { font-size: 1.5rem; }
+h2 { font-size: 1.25rem; }
+h3 { font-size: 1rem; }
+
+body {
+  font-family: $font-body;
+  color: $text-primary;
+  background-color: $bg-primary;
+  line-height: 1.6;
+}
+
+p {
+  color: $text-secondary;
+  line-height: 1.8;
+}
+
+a {
+  color: $secondary;
+  text-decoration: none;
+  transition: color $transition-fast;
+
+  &:hover {
+    color: $secondary-light;
+    text-decoration: none;
+  }
+}
+
+code, pre {
+  font-family: $font-mono;
+}
+
+::selection {
+  background: rgba($primary, 0.3);
+  color: $text-primary;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+section {
+  padding: $spacing-xl 0;
+}
