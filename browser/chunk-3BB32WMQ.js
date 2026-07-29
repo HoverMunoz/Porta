@@ -1,1 +1,0 @@
-import"./chunk-7CGTOI24.js";var o=[{path:"",loadComponent:()=>import("./chunk-Z46AQSVQ.js").then(t=>t.CertificationsComponent),data:{title:"Certifications | Porta Portfolio"}}];export{o as certificationsRoutes};
