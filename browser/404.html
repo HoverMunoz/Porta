@@ -1,0 +1,22 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Redirecting...</title>
+  <script>
+    // Single Page App redirect for GitHub Pages
+    (function() {
+      var pathSegments = window.location.pathname.split('/');
+      var redirectPath = '/' + pathSegments.slice(2).join('/');
+      if (redirectPath === '/') redirectPath = '/index.html';
+      var query = window.location.search;
+      var hash = window.location.hash;
+      var newUrl = window.location.origin + '/Porta' + redirectPath + query + hash;
+      window.location.replace(newUrl);
+    })();
+  </script>
+</head>
+<body>
+  <p>Redirecting to <a href="/Porta/">Porta Portfolio</a>...</p>
+</body>
+</html>

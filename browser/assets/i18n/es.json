@@ -1,0 +1,289 @@
+{
+  "nav": {
+    "home": "Inicio",
+    "about": "Sobre Mí",
+    "skills": "Habilidades",
+    "projects": "Proyectos",
+    "experience": "Experiencia",
+    "education": "Educación",
+    "training": "Formación",
+    "services": "Servicios",
+    "contact": "Contacto"
+  },
+  "hero": {
+    "greeting": "Hola, soy",
+    "tagline": "Desarrollador de Software",
+    "description": "Apasionado por la tecnología y el desarrollo de software, enfocado en construir soluciones innovadoras que generen un impacto real.",
+    "terminal": "terminal — $ ~/portafolio",
+    "prompt": "visitante@portafolio:~$",
+    "buttons": {
+      "cv": "Descargar CV",
+      "projects": "Ver Proyectos",
+      "contact": "Contactar"
+    }
+  },
+  "profile": {
+    "name": "Hover Muñoz",
+    "title": "Desarrollador de Software",
+    "bio": "Desarrollador de Software con experiencia combinando desarrollo FullStack y gestión eficiente de bases de datos (SQL, Oracle, MySQL). Sólida trayectoria en Soporte TI, resolviendo incidencias técnicas complejas y optimizando la experiencia del usuario. Busco aplicar mis habilidades analíticas y de resolución de problemas en el desarrollo de soluciones innovadoras, con un fuerte enfoque en la optimización de rendimiento y la adopción de nuevas tecnologías. Competente en la creación de interfaces responsivas y la administración de sistemas de información."
+  },
+  "professionalObjective": "Aspirar a una posición de Desarrollador de Software que capitalice mi experiencia FullStack y mis habilidades en bases de datos, orientada al desarrollo backend y la optimización de sistemas. Busco activamente desafíos técnicos que impulsen el aprendizaje continuo y la adopción de tecnologías emergentes (incluyendo IA). Mi objetivo es contribuir a la creación de soluciones robustas y escalables, aplicando un enfoque versátil y colaborativo en equipos de alto rendimiento.",
+  "about": {
+    "title": "Sobre Mí",
+    "subtitle": "Conóceme un poco más",
+    "objective": "Objetivo Profesional",
+    "connect": "Conéctate Conmigo",
+    "email": "Correo",
+    "phone": "Teléfono",
+    "location": "Ubicación",
+    "availability": "Disponible para oportunidades"
+  },
+  "skills": {
+    "title": "Habilidades",
+    "subtitle": "Mis conocimientos técnicos",
+    "softTitle": "Habilidades Blandas",
+    "frontend": "Frontend",
+    "backend": "Backend",
+    "databases": "Bases de Datos",
+    "tools": "Herramientas y Otros"
+  },
+  "softSkills": [
+    "Colaboración y Apoyo en Equipo",
+    "Comunicación Técnica Adaptativa",
+    "Resolución de Problemas Técnicos",
+    "Aprendizaje Continuo y Adaptabilidad",
+    "Orientación a Resultados",
+    "Pensamiento Analítico",
+    "Organización",
+    "Responsabilidad",
+    "Gestión Eficiente de Incidencias"
+  ],
+  "languages": {
+    "title": "Idiomas",
+    "1": { "language": "Español", "level": "Nativo", "description": "" },
+    "2": { "language": "Inglés", "level": "Intermedio (B1 - B2)", "description": "Comprensión de documentación técnica y comunicación profesional básica." }
+  },
+  "skillsList": {
+    "1": { "name": "Angular", "description": "Framework frontend para el desarrollo de aplicaciones web interactivas y responsivas (Experiencia en proyectos de gestión y consulta de datos)." },
+    "2": { "name": "React", "description": "Biblioteca para la construcción de interfaces de usuario (UI)." },
+    "3": { "name": "JavaScript", "description": "Lenguaje de programación fundamental para el desarrollo web frontend y backend." },
+    "4": { "name": "TypeScript", "description": "Superset tipado de JavaScript que mejora la escalabilidad y mantenibilidad del código." },
+    "5": { "name": "HTML5", "description": "Lenguaje de marcado estándar para la estructura de contenido web." },
+    "6": { "name": "CSS3", "description": "Lenguaje de Hojas de Estilo para el diseño visual y presentación de páginas web." },
+    "7": { "name": "SCSS", "description": "Preprocesador CSS que añade funcionalidades como variables y anidación." },
+    "8": { "name": "Bootstrap", "description": "Framework CSS para diseño responsivo y desarrollo rápido de interfaces web." },
+    "9": { "name": "Responsive Design", "description": "Técnicas de diseño web para la adaptabilidad en diversos dispositivos y tamaños de pantalla." },
+    "10": { "name": "Java", "description": "Lenguaje de programación orientado a objetos robusto, utilizado en aplicaciones empresariales y backend." },
+    "11": { "name": "PHP", "description": "Lenguaje de scripting del lado del servidor, utilizado en el desarrollo de aplicaciones web dinámicas (Sistema de Registro de Empleados)." },
+    "12": { "name": "Python", "description": "Lenguaje de programación multipropósito, utilizado para scripting, análisis de datos y desarrollo backend." },
+    "13": { "name": "MySQL", "description": "Sistema de gestión de bases de datos relacional (RDBMS), soporte para consultas, optimización y migración." },
+    "14": { "name": "SQL Server", "description": "Sistema de gestión de bases de datos relacional de Microsoft." },
+    "15": { "name": "Oracle", "description": "Sistema de gestión de bases de datos relacional empresarial. Experiencia en migración y optimización de consultas." },
+    "16": { "name": "PL/SQL", "description": "Lenguaje procedural de Oracle para la creación de procedimientos almacenados y triggers." },
+    "17": { "name": "Git", "description": "Sistema de control de versiones distribuido, esencial para la colaboración en desarrollo de software." },
+    "18": { "name": "GitHub", "description": "Plataforma de colaboración y alojamiento de código fuente basada en Git." },
+    "19": { "name": "Office 365", "description": "Suite de productividad y colaboración basada en la nube de Microsoft." },
+    "20": { "name": "Windows", "description": "Sistema operativo de Microsoft, entorno principal para desarrollo y operaciones." },
+    "21": { "name": "CRM", "description": "Sistemas de gestión de relaciones con clientes (Customer Relationship Management)." },
+    "22": { "name": "ITSM", "description": "Sistemas de gestión de servicios de TI (IT Service Management)." },
+    "23": { "name": "IA (Aprendizaje)", "description": "Exploración activa e instalación de herramientas de IA (Ollama, llamaCPP) para desarrollo local y apoyo en codificación." }
+  },
+  "projects": {
+    "title": "Proyectos",
+    "subtitle": "Demostración de mis habilidades y experiencia técnica",
+    "viewProject": "Ver Proyecto",
+    "viewCode": "Ver Código",
+    "technologies": "Tecnologías",
+    "1": {
+      "title": "Sistema de Registro de Empleados (Ingreso/Salida)",
+      "description": "Digitalización del control de horarios de entrada y salida de empleados, reemplazando procesos manuales y mejorando la precisión del seguimiento para RRHH.",
+      "features": ["Registro digital de horarios", "Reducción de errores vs. logs manuales", "Soporte a gestión de datos de RRHH"]
+    },
+    "2": {
+      "title": "Plataforma de Normativa Legal (mipracticalaboral.com)",
+      "description": "Desarrollo frontend de una interfaz web intuitiva para la consulta y visualización de matrices de normas, jurisprudencia y artículos legales.",
+      "features": ["Desarrollo Frontend Responsivo", "Implementación Angular y Bootstrap", "Visualización de Datos Intuitiva", "Hub de Información Legal"]
+    },
+    "3": {
+      "title": "Optimización de Base de Datos (Migración MySQL a Oracle)",
+      "description": "Participación en la migración de base de datos MySQL a Oracle para una aplicación de gestión de empleados, optimizando consultas y preparando el sistema para carga masiva de datos empresariales.",
+      "features": ["Experiencia en Migración de Bases de Datos", "Transición MySQL a Oracle", "Optimización de Consultas SQL", "Preparación para Escalabilidad"]
+    }
+  },
+  "experience": {
+    "title": "Experiencia",
+    "subtitle": "Mi trayectoria profesional",
+    "1": {
+      "company": "Axity",
+      "position": "Analista de Operaciones / Soporte de Aplicaciones",
+      "description": [
+        "Gestioné y resolví eficientemente un promedio de +150 incidencias/mes para el cliente Homecenter, superando consistentemente el 95% de cumplimiento de SLA.",
+        "Diagnostiqué y prioricé errores críticos en sistemas, logrando una reducción del 40% en el Tiempo Medio de Resolución (MTTR) mediante la estandarización de runbooks y la automatización de alertas.",
+        "Colaboré transversalmente con equipos de Desarrollo, QA y Operaciones para validar parches, monitorear despliegues y garantizar la estabilidad del sistema en picos de demanda."
+      ],
+      "technologies": ['ITSM', 'SQL', 'Windows', 'Office 365', 'APIs'],
+      "achievements": []
+    },
+    "2": {
+      "company": "Contactamos SAS",
+      "position": "Operador de Atención Telefónica",
+      "description": [
+        "Manejé un alto volumen de interacciones comerciales utilizando CRM interno, consolidando historiales y dando seguimiento a casos complejos.",
+        "Optimicé tiempos de resolución mediante la clasificación temprana de tickets y el escalamiento eficiente a áreas técnicas especializadas."
+      ],
+      "technologies": ['CRM'],
+      "achievements": []
+    },
+    "3": {
+      "company": "Soluciones 360 SAS",
+      "position": "Desarrollador Frontend / Soporte Técnico",
+      "description": [
+        "Diseñé y desarrollé interfaces responsivas con Angular, JavaScript, HTML5/CSS3 y Bootstrap, logrando una mejora de ~25% en la velocidad de carga inicial.",
+        "Proporcioné soporte técnico a plataformas internas, resolviendo incidencias con una tasa de primera resolución del 99% y documentando soluciones en la Base de Conocimiento (KB)."
+      ],
+      "technologies": ['Angular', 'JavaScript', 'HTML5', 'CSS3', 'Bootstrap', 'SQL', 'KB'],
+      "achievements": []
+    },
+    "4": {
+      "company": "Soluciones 360 SAS",
+      "position": "Desarrollador Frontend Junior",
+      "description": [
+        "Implementé UI/UX optimizada para una plataforma de gestión vehicular, actualizando más de 50,000 registros mensuales con validación de consistencia y cero errores críticos.",
+        "Reduje en un 30% los tickets recurrentes de soporte a usuarios internos mediante capacitaciones específicas y la automatización de reportes."
+      ],
+      "technologies": ['Angular', 'JavaScript', 'UI/UX', 'SQL', 'Volkswagen'],
+      "achievements": []
+    },
+     {
+      "id": "5",
+      "company": "ETB (Empresa de Telecomunicaciones de Bogotá)",
+      "position": "Desarrollador de Software (Prácticas)",
+      "description": [
+        "Desarrollé una aplicación web para control de acceso de más de 2,000 empleados, automatizando procesos y reduciendo tiempos de registro en un 60%.",
+        "Participé en la migración de MySQL a Oracle con zero data loss, optimizando índices y stored procedures que mejoraron el rendimiento de la base de datos en ~35%.",
+        "Rediseñé la interfaz de alertas priorizando UX/UI, resultando en una reducción de latencia y mejora en tiempos de respuesta operativa."
+      ],
+      "technologies": ['PHP', 'MySQL', 'Oracle', 'SQL', 'Bootstrap', 'Java'],
+      "achievements": []
+    }
+  },
+  "education": {
+    "title": "Educación",
+    "subtitle": "Mi formación académica",
+    "1": {
+      "title": "Ingeniería de Sistemas",
+      "institution": "Corporación Universitaria Remington",
+      "detail": "Enfoque en análisis, diseño y desarrollo de software, bases de datos y tecnologías emergentes.",
+      "year": "2024 - 2028"
+    },
+    "2": {
+      "title": "Tecnólogo en Programación de Software",
+      "institution": "SENA",
+      "detail": "Formación práctica en desarrollo de aplicaciones web y de escritorio (Java, PHP) y gestión de bases de datos (MySQL).",
+      "year": "2018 - 2019"
+    },
+    "3": {
+      "title": "Técnico en Diseño e Integración Multimedia",
+      "institution": "SENA",
+      "detail": "Desarrollo de habilidades en diseño gráfico, animación digital y producción audiovisual.",
+      "year": "2016 - 2017"
+    }
+  },
+  "training": {
+    "title": "Formación",
+    "subtitle": "Cursos y certificaciones",
+    "1": { "name": "Fundamentos de Inteligencia Artificial (IA)", "issuer": "Big School", "date": "2025" },
+    "2": { "name": "Ciberseguridad", "issuer": "IngeLearn", "date": "2025" },
+    "3": { "name": "Programación en Python", "issuer": "Talento Tech", "date": "2024" },
+    "4": { "name": "Análisis de Datos", "issuer": "SENA", "date": "2021" },
+    "5": { "name": "Servicio al Cliente", "issuer": "SENA", "date": "2020" },
+    "6": { "name": "Fundamentos de SQL", "issuer": "SENA", "date": "2020" },
+    "7": { "name": "Fundamentos de Programación", "issuer": "SENA", "date": "2019" }
+  },
+  "services": {
+    "title": "Servicios",
+    "subtitle": "Lo que puedo ofrecer",
+    "1": {
+      "title": "Desarrollo Web FullStack",
+      "description": "Creación de aplicaciones web robustas y escalables, abarcando desde el desarrollo backend (PHP, Java, Python) hasta la implementación frontend (Angular, JavaScript, HTML5, CSS3) y optimización de bases de datos (SQL, Oracle, MySQL).",
+      "features": ["Desarrollo Backend y Frontend", "APIs RESTful", "Bases de Datos SQL/NoSQL", "Optimización de Rendimiento"]
+    },
+    "2": {
+      "title": "Diseño e Implementación de Interfaces Web",
+      "description": "Diseño y desarrollo de interfaces de usuario (UI) modernas, intuitivas y responsivas con Angular y Bootstrap, enfocadas en mejorar la experiencia de usuario (UX).",
+      "features": ["Desarrollo con Angular y TypeScript", "Diseño Responsivo (Bootstrap, Material)", "Optimización de UX/UI", "Integración con servicios frontend"]
+    },
+    "3": {
+      "title": "Gestión y Optimización de Bases de Datos",
+      "description": "Administración, optimización y consultoría en bases de datos relacionales (MySQL, Oracle, SQL Server). Experiencia en migraciones, optimización de consultas SQL y diseño de esquemas para alta disponibilidad y rendimiento.",
+      "features": ["Diseño y Modelado de BD", "Optimización de Consultas SQL", "Migración de Datos (MySQL/Oracle)", "Procedimientos Almacenados y Triggers"]
+    },
+    "4": {
+      "title": "Soporte Técnico y Mantenimiento de Aplicaciones",
+      "description": "Soporte técnico integral y mantenimiento de aplicaciones, incluyendo diagnóstico de errores, gestión de incidencias (ITSM), resolución de problemas de usuario y aseguramiento de la continuidad operativa.",
+      "features": ["Soporte Nivel 1/2", "Gestión de Incidencias (ITSM)", "Resolución de Problemas Técnicos", "Diagnóstico y Mantenimiento"]
+    },
+    "5": {
+      "title": "Consultoría y Soporte TI",
+      "description": "Asesoramiento tecnológico y soporte en la implementación y gestión de soluciones de software, incluyendo CRM y ITSM, para optimizar procesos empresariales.",
+      "features": ["Análisis de Necesidades TI", "Implementación de CRM/ITSM", "Optimización de Procesos", "Soporte a Usuarios"]
+    },
+    "6": {
+      "title": "Desarrollo y Mantenimiento Backend",
+      "description": "Desarrollo y mantenimiento de lógica de negocio y APIs backend utilizando tecnologías como Java y PHP. Experiencia en optimización de rendimiento y aseguramiento de la integridad de datos.",
+      "features": ["Desarrollo con Java y PHP", "Creación de APIs RESTful", "Optimización de Lógica de Negocio", "Integración de Sistemas"]
+    },
+    "7": {
+      "title": "Automatización y Scripting",
+      "description": "Automatización de tareas repetitivas y procesos mediante scripting (ej. SQL, Shell básico si aplica) para mejorar la eficiencia operativa y reducir errores manuales.",
+      "features": ["Automatización de Tareas", "Scripting SQL / Shell", "Optimización de Procesos", "Reducción de Errores Manuales"]
+    },
+    "8": {
+      "title": "Apoyo en Adopción de IA",
+      "description": "Asistencia en la exploración e instalación de herramientas de Inteligencia Artificial para desarrollo local, facilitando la integración de capacidades de IA en proyectos de software.",
+      "features": ["Instalación de Herramientas IA (Ollama, etc.)", "Soporte en Implementación Local", "Exploración de Casos de Uso"]
+    },
+    "9": {
+      "title": "Consultoría Tecnológica General",
+      "description": "Asesoramiento tecnológico integral para la selección, implementación y optimización de soluciones de software adaptadas a las necesidades específicas del negocio.",
+      "features": ["Análisis de Requerimientos", "Recomendación de Soluciones", "Planificación de Implementación", "Optimización de Sistemas"]
+    }
+  },
+  "stats": {
+    "experience": "Años de Experiencia",
+    "projects": "Proyectos",
+    "certifications": "Certificaciones",
+    "technologies": "Tecnologías"
+  },
+  "footer": {
+    "tagline": "Creando código con pasión 8-bit",
+    "copyright": "Todos los derechos reservados.",
+    "builtWith": "Construido con Angular & pasión Retro Gaming"
+  },
+  "language": {
+    "toggle": "English"
+  },
+  "contact": {
+    "title": "Contacto",
+    "subtitle": "Ponte en contacto",
+    "heading": "Trabajemos Juntos",
+    "text": "¿Tienes un proyecto en mente o solo quieres saludar? Llena el formulario y te responderé lo antes posible.",
+    "location": "Calarcá, Quindío, Colombia",
+    "availability": "Disponible para freelance & tiempo completo",
+    "name": "Nombre",
+    "email": "Correo",
+    "message": "Mensaje",
+    "nameLabel": "Nombre",
+    "namePlaceholder": "Tu nombre",
+    "emailLabel": "Correo",
+    "emailPlaceholder": "tu@correo.com",
+    "subjectLabel": "Asunto",
+    "subjectPlaceholder": "¿De qué se trata?",
+    "messageLabel": "Mensaje",
+    "messagePlaceholder": "Tu mensaje aquí...",
+    "send": "Enviar Mensaje",
+    "sending": "Enviando...",
+    "success": "¡Mensaje enviado exitosamente!",
+    "error": "Error al enviar el mensaje. Intenta de nuevo."
+  }
+}
