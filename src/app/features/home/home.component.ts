@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { PortfolioService } from '../../services/portfolio.service';
+import { EmailService } from '../../services/email.service';
 import { SectionTitleComponent } from '../../shared/components/section-title.component';
 import { SkillBarComponent } from '../../shared/components/skill-bar.component';
 import { ProjectCardComponent } from '../../shared/components/project-card.component';
@@ -359,6 +360,7 @@ import { Skill } from '../../models/portfolio.interface';
             </div>
           </div>
           <form class="contact-form" (ngSubmit)="onSubmit()" #contactForm="ngForm">
+            <input type="text" class="honeypot" name="honeypot" [(ngModel)]="formData.honeypot" autocomplete="off" tabindex="-1" aria-hidden="true">
             <div class="form-group">
               <label class="form-label" for="name">{{ 'contact.nameLabel' | translate }}</label>
               <input type="text" id="name" class="form-control" name="name" autocomplete="name" [(ngModel)]="formData.name" required [placeholder]="'contact.namePlaceholder' | translate">
@@ -375,9 +377,24 @@ import { Skill } from '../../models/portfolio.interface';
               <label class="form-label" for="message">{{ 'contact.messageLabel' | translate }}</label>
               <textarea id="message" class="form-control" name="message" [(ngModel)]="formData.message" rows="5" required [placeholder]="'contact.messagePlaceholder' | translate"></textarea>
             </div>
-            <button type="submit" class="btn btn-primary btn-send" [disabled]="contactForm.invalid">
-              <i class="fa fa-send" aria-hidden="true"></i> {{ 'contact.send' | translate }}
+            <button type="submit" class="btn btn-primary btn-send" [disabled]="contactForm.invalid || sending()">
+              @if (sending()) {
+                <i class="fa fa-circle-o-notch fa-spin" aria-hidden="true"></i>
+              } @else {
+                <i class="fa fa-send" aria-hidden="true"></i>
+              }
+              {{ sending() ? ('contact.sending' | translate) : ('contact.send' | translate) }}
             </button>
+            @if (submitSuccess()) {
+              <p class="form-status form-status--success" role="status">
+                <i class="fa fa-check-circle" aria-hidden="true"></i> {{ 'contact.success' | translate }}
+              </p>
+            }
+            @if (submitError()) {
+              <p class="form-status form-status--error" role="alert">
+                <i class="fa fa-exclamation-triangle" aria-hidden="true"></i> {{ submitError() | translate }}
+              </p>
+            }
           </form>
         </div>
       </div>
@@ -982,6 +999,36 @@ import { Skill } from '../../models/portfolio.interface';
       gap: 1rem;
     }
 
+    .honeypot {
+      position: absolute;
+      left: -9999px;
+      opacity: 0;
+      height: 0;
+      overflow: hidden;
+    }
+
+    .form-status {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.8rem;
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-md);
+    }
+
+    .form-status--success {
+      color: var(--accent-success);
+      background: color-mix(in srgb, var(--accent-success) 10%, transparent);
+      border: 1px solid var(--accent-success);
+    }
+
+    .form-status--error {
+      color: var(--accent-danger);
+      background: color-mix(in srgb, var(--accent-danger) 10%, transparent);
+      border: 1px solid var(--accent-danger);
+    }
+
     .form-label {
       font-family: 'Press Start 2P', cursive;
       font-size: 0.5rem;
@@ -1138,6 +1185,7 @@ import { Skill } from '../../models/portfolio.interface';
     /* Languages Mini Section */
     .languages-mini-section {
       background: color-mix(in srgb, var(--bg-secondary) 80%, transparent);
+      padding: calc(var(--spacing-8) / 2) 0;
     }
 
     .languages-mini-content {
@@ -1211,6 +1259,7 @@ import { Skill } from '../../models/portfolio.interface';
 })
 export class HomeComponent implements AfterViewInit, OnDestroy {
   private portfolio = inject(PortfolioService);
+  private emailService = inject(EmailService);
   private scrollSpy = inject(ScrollSpyService);
   private translate = inject(TranslateService);
   private zone = inject(NgZone);
@@ -1285,8 +1334,13 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
     name: '',
     email: '',
     subject: '',
-    message: ''
+    message: '',
+    honeypot: ''
   };
+
+  protected sending = signal(false);
+  protected submitSuccess = signal(false);
+  protected submitError = signal('');
 
   // Delays for staggered animations
   skillDelay(index: number): number { return index * 100; }
@@ -1347,13 +1401,29 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
     this.scrollSpy.navigateTo(sectionId);
   }
 
-  protected onSubmit(): void {
-    if (this.formData.name && this.formData.email && this.formData.subject && this.formData.message) {
-      this.portfolio.getProfile().subscribe(profile => {
-        const to = profile.email || 'hovermunioz@gmail.com';
-        const mailto = `mailto:${to}?subject=${encodeURIComponent(this.formData.subject)}&body=${encodeURIComponent(`From: ${this.formData.name} (${this.formData.email})\n\n${this.formData.message}`)}`;
-        window.location.href = mailto;
+  protected async onSubmit(): Promise<void> {
+    if (this.formData.honeypot) {
+      return;
+    }
+    if (!this.formData.name || !this.formData.email || !this.formData.subject || !this.formData.message) {
+      return;
+    }
+    this.sending.set(true);
+    this.submitSuccess.set(false);
+    this.submitError.set('');
+    try {
+      await this.emailService.sendContactMessage({
+        name: this.formData.name,
+        email: this.formData.email,
+        subject: this.formData.subject,
+        message: this.formData.message
       });
+      this.formData = { name: '', email: '', subject: '', message: '', honeypot: '' };
+      this.submitSuccess.set(true);
+    } catch {
+      this.submitError.set('contact.error');
+    } finally {
+      this.sending.set(false);
     }
   }
 

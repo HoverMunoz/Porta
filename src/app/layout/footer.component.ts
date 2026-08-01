@@ -47,7 +47,6 @@ import { PortfolioService } from '../services/portfolio.service';
       background: var(--header-bg);
       border-top: 1px solid var(--border-color);
       padding: 2rem 0 1rem;
-      margin-top: 4rem;
     }
     .footer-content {
       display: flex;
@@ -75,7 +74,7 @@ import { PortfolioService } from '../services/portfolio.service';
     }
     .footer-link {
       color: var(--text-secondary);
-      font-size: 1.2rem;
+      font-size: 1.25rem;
       transition: color 0.3s ease;
     }
     .footer-link:hover {

@@ -316,7 +316,7 @@ export class PortfolioService {
         id: '7',
         title: '',
         description: '',
-        icon: 'fa fa-bolt',
+        icon: 'fa fa-cogs',
         price: '',
         duration: '',
         features: []
