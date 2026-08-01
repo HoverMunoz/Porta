@@ -107,4 +107,45 @@ body {
   }
 }
 
+/* ---------------------------------------------------------------------------
+ * Content protection (security hardening)
+ * Discourages accidental selection/copy of informational content only.
+ * The contact form and every form control stay fully selectable/editable.
+ * This is deterrence, not a security boundary (content is always readable
+ * via DevTools); it never blocks the user experience.
+ * ------------------------------------------------------------------------- */
+.hero-section,
+.about-section,
+.experience-section,
+.skills-section,
+.projects-section,
+.education-section,
+.training-section,
+.languages-mini-section,
+.services-section {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* The contact area and all interactive/form controls remain fully usable. */
+.contact-section,
+.contact-form,
+.contact-info,
+input,
+textarea,
+select,
+button,
+a,
+label {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+/* Prevent accidental drag of decorative imagery. */
+img,
+picture {
+  -webkit-user-drag: none;
+  user-drag: none;
+}
+
 @include scrollbar;

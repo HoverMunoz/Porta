@@ -26,8 +26,36 @@ yarn-error.log
 !.vscode/tasks.json
 !.vscode/launch.json
 !.vscode/extensions.json
-!.vscode/mcp.json
 .history/*
+
+# AI agent / internal tooling (never publish)
+.agent/
+.agents/
+.agnts/
+.opencode/
+.claude/
+.cursor/
+.aider/
+AGENTS.md
+agent.md
+agents.md
+api.md
+components.md
+deployment.md
+development.md
+implementation-plan.md
+implementation_plan.md
+implementationPlan.md
+plan.md
+roadmap.md
+notes.md
+todo.md
+checklist.md
+*.todo
+*.bak
+*.orig
+*.rej
+*.swp
 
 # Miscellaneous
 /.angular/cache
@@ -45,3 +73,15 @@ Thumbs.db
 
 # Dev server logs
 serve.log
+
+# Secrets and credentials (defense in depth: never commit these)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets.*
+*credentials*.json
+serviceAccountKey*.json

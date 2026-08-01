@@ -16,27 +16,23 @@ const CONTACT_TO_EMAIL = 'sb.e.hoveryusethmunoz@gmail.com';
 @Injectable({ providedIn: 'root' })
 export class EmailService {
   sendContactMessage(message: ContactMessage): Promise<void> {
-    if (
-      EMAILJS_SERVICE_ID.startsWith('replace-with') ||
-      EMAILJS_TEMPLATE_ID.startsWith('replace-with') ||
-      EMAILJS_PUBLIC_KEY.startsWith('replace-with')
-    ) {
-      return Promise.reject(new Error('EmailJS is not configured'));
-    }
+    const params = {
+      to_email: CONTACT_TO_EMAIL,
+      from_name: message.name,
+      reply_to: message.email,
+      subject: message.subject,
+      message: message.message,
+      time: this.formatDateTime(new Date())
+    };
 
     return emailjs
-      .send(
-        EMAILJS_SERVICE_ID,
-        EMAILJS_TEMPLATE_ID,
-        {
-          to_email: CONTACT_TO_EMAIL,
-          from_name: message.name,
-          reply_to: message.email,
-          subject: message.subject,
-          message: message.message
-        },
-        { publicKey: EMAILJS_PUBLIC_KEY }
-      )
+      .send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, params, { publicKey: EMAILJS_PUBLIC_KEY })
       .then(() => undefined);
+  }
+
+  private formatDateTime(date: Date): string {
+    const datePart = date.toLocaleDateString('es-CO', { year: 'numeric', month: 'long', day: 'numeric' });
+    const timePart = date.toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit' });
+    return `${datePart}, ${timePart}`;
   }
 }

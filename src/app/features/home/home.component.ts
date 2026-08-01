@@ -363,19 +363,19 @@ import { Skill } from '../../models/portfolio.interface';
             <input type="text" class="honeypot" name="honeypot" [(ngModel)]="formData.honeypot" autocomplete="off" tabindex="-1" aria-hidden="true">
             <div class="form-group">
               <label class="form-label" for="name">{{ 'contact.nameLabel' | translate }}</label>
-              <input type="text" id="name" class="form-control" name="name" autocomplete="name" [(ngModel)]="formData.name" required [placeholder]="'contact.namePlaceholder' | translate">
+              <input type="text" id="name" class="form-control" name="name" autocomplete="name" [(ngModel)]="formData.name" required maxlength="120" [placeholder]="'contact.namePlaceholder' | translate">
             </div>
             <div class="form-group">
               <label class="form-label" for="email">{{ 'contact.emailLabel' | translate }}</label>
-              <input type="email" id="email" class="form-control" name="email" autocomplete="email" [(ngModel)]="formData.email" required [placeholder]="'contact.emailPlaceholder' | translate">
+              <input type="email" id="email" class="form-control" name="email" autocomplete="email" [(ngModel)]="formData.email" required pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}" maxlength="254" [placeholder]="'contact.emailPlaceholder' | translate">
             </div>
             <div class="form-group">
               <label class="form-label" for="subject">{{ 'contact.subjectLabel' | translate }}</label>
-              <input type="text" id="subject" class="form-control" name="subject" [(ngModel)]="formData.subject" required [placeholder]="'contact.subjectPlaceholder' | translate">
+              <input type="text" id="subject" class="form-control" name="subject" [(ngModel)]="formData.subject" required maxlength="150" [placeholder]="'contact.subjectPlaceholder' | translate">
             </div>
             <div class="form-group">
               <label class="form-label" for="message">{{ 'contact.messageLabel' | translate }}</label>
-              <textarea id="message" class="form-control" name="message" [(ngModel)]="formData.message" rows="5" required [placeholder]="'contact.messagePlaceholder' | translate"></textarea>
+              <textarea id="message" class="form-control" name="message" [(ngModel)]="formData.message" rows="5" required maxlength="5000" [placeholder]="'contact.messagePlaceholder' | translate"></textarea>
             </div>
             <button type="submit" class="btn btn-primary btn-send" [disabled]="contactForm.invalid || sending()">
               @if (sending()) {
@@ -1402,22 +1402,22 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
   }
 
   protected async onSubmit(): Promise<void> {
-    if (this.formData.honeypot) {
+    if (this.sending() || this.formData.honeypot) {
       return;
     }
-    if (!this.formData.name || !this.formData.email || !this.formData.subject || !this.formData.message) {
+    const name = this.formData.name.trim();
+    const email = this.formData.email.trim();
+    const subject = this.formData.subject.trim();
+    const message = this.formData.message;
+    const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+    if (!name || !email || !subject || !message.trim() || !emailPattern.test(email)) {
       return;
     }
     this.sending.set(true);
     this.submitSuccess.set(false);
     this.submitError.set('');
     try {
-      await this.emailService.sendContactMessage({
-        name: this.formData.name,
-        email: this.formData.email,
-        subject: this.formData.subject,
-        message: this.formData.message
-      });
+      await this.emailService.sendContactMessage({ name, email, subject, message });
       this.formData = { name: '', email: '', subject: '', message: '', honeypot: '' };
       this.submitSuccess.set(true);
     } catch {
