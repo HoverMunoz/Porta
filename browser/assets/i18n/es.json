@@ -13,9 +13,15 @@
   "hero": {
     "greeting": "Hola, soy",
     "tagline": "Desarrollador de Software",
-    "description": "Apasionado por la tecnología y el desarrollo de software, enfocado en construir soluciones innovadoras que generen un impacto real.",
+    "description": "Desarrollador FullStack enfocado en construir aplicaciones web innovadoras y escalables con Angular, TypeScript, JavaScript, bases de datos SQL y soporte técnico TI.",
     "terminal": "terminal — $ ~/portafolio",
     "prompt": "visitante@portafolio:~$",
+    "scroll": "DESPLAZAR",
+    "command": {
+      "whoami": "Hover Muñoz — Desarrollador de Software",
+      "profile": "Desarrollo FullStack, SQL y soporte TI",
+      "status": "Disponible para oportunidades de desarrollo de software"
+    },
     "buttons": {
       "cv": "Descargar CV",
       "projects": "Ver Proyectos",
@@ -36,7 +42,8 @@
     "email": "Correo",
     "phone": "Teléfono",
     "location": "Ubicación",
-    "availability": "Disponible para oportunidades"
+    "availability": "Disponible para oportunidades",
+    "availabilityLabel": "Disponibilidad"
   },
   "skills": {
     "title": "Habilidades",
@@ -45,7 +52,10 @@
     "frontend": "Frontend",
     "backend": "Backend",
     "databases": "Bases de Datos",
-    "tools": "Herramientas y Otros"
+    "tools": "Herramientas y Otros",
+    "showMore": "Ver más",
+    "showLess": "Ver menos",
+    "additionalLabel": "Tecnologías adicionales"
   },
   "softSkills": [
     "Colaboración y Apoyo en Equipo",
@@ -99,6 +109,11 @@
       "description": "Digitalización del control de horarios de entrada y salida de empleados, reemplazando procesos manuales y mejorando la precisión del seguimiento para RRHH.",
       "features": ["Registro digital de horarios", "Reducción de errores vs. logs manuales", "Soporte a gestión de datos de RRHH"]
     },
+    "status": {
+      "completed": "Completado",
+      "in-progress": "En Progreso",
+      "planned": "Planeado"
+    },
     "2": {
       "title": "Plataforma de Normativa Legal (mipracticalaboral.com)",
       "description": "Desarrollo frontend de una interfaz web intuitiva para la consulta y visualización de matrices de normas, jurisprudencia y artículos legales.",
@@ -121,7 +136,7 @@
         "Diagnostiqué y prioricé errores críticos en sistemas, logrando una reducción del 40% en el Tiempo Medio de Resolución (MTTR) mediante la estandarización de runbooks y la automatización de alertas.",
         "Colaboré transversalmente con equipos de Desarrollo, QA y Operaciones para validar parches, monitorear despliegues y garantizar la estabilidad del sistema en picos de demanda."
       ],
-      "technologies": ['ITSM', 'SQL', 'Windows', 'Office 365', 'APIs'],
+      "technologies": ["ITSM", "SQL", "Windows", "Office 365", "APIs"],
       "achievements": []
     },
     "2": {
@@ -131,7 +146,7 @@
         "Manejé un alto volumen de interacciones comerciales utilizando CRM interno, consolidando historiales y dando seguimiento a casos complejos.",
         "Optimicé tiempos de resolución mediante la clasificación temprana de tickets y el escalamiento eficiente a áreas técnicas especializadas."
       ],
-      "technologies": ['CRM'],
+      "technologies": ["CRM"],
       "achievements": []
     },
     "3": {
@@ -141,7 +156,7 @@
         "Diseñé y desarrollé interfaces responsivas con Angular, JavaScript, HTML5/CSS3 y Bootstrap, logrando una mejora de ~25% en la velocidad de carga inicial.",
         "Proporcioné soporte técnico a plataformas internas, resolviendo incidencias con una tasa de primera resolución del 99% y documentando soluciones en la Base de Conocimiento (KB)."
       ],
-      "technologies": ['Angular', 'JavaScript', 'HTML5', 'CSS3', 'Bootstrap', 'SQL', 'KB'],
+      "technologies": ["Angular", "JavaScript", "HTML5", "CSS3", "Bootstrap", "SQL", "KB"],
       "achievements": []
     },
     "4": {
@@ -151,10 +166,10 @@
         "Implementé UI/UX optimizada para una plataforma de gestión vehicular, actualizando más de 50,000 registros mensuales con validación de consistencia y cero errores críticos.",
         "Reduje en un 30% los tickets recurrentes de soporte a usuarios internos mediante capacitaciones específicas y la automatización de reportes."
       ],
-      "technologies": ['Angular', 'JavaScript', 'UI/UX', 'SQL', 'Volkswagen'],
+      "technologies": ["Angular", "JavaScript", "UI/UX", "SQL", "Volkswagen"],
       "achievements": []
     },
-     {
+     "5": {
       "id": "5",
       "company": "ETB (Empresa de Telecomunicaciones de Bogotá)",
       "position": "Desarrollador de Software (Prácticas)",
@@ -163,7 +178,7 @@
         "Participé en la migración de MySQL a Oracle con zero data loss, optimizando índices y stored procedures que mejoraron el rendimiento de la base de datos en ~35%.",
         "Rediseñé la interfaz de alertas priorizando UX/UI, resultando en una reducción de latencia y mejora en tiempos de respuesta operativa."
       ],
-      "technologies": ['PHP', 'MySQL', 'Oracle', 'SQL', 'Bootstrap', 'Java'],
+      "technologies": ["PHP", "MySQL", "Oracle", "SQL", "Bootstrap", "Java"],
       "achievements": []
     }
   },
@@ -193,6 +208,11 @@
     "title": "Formación",
     "subtitle": "Cursos y certificaciones",
     "1": { "name": "Fundamentos de Inteligencia Artificial (IA)", "issuer": "Big School", "date": "2025" },
+    "status": {
+      "current": "Vigente",
+      "valid": "Válido",
+      "expired": "Expirado"
+    },
     "2": { "name": "Ciberseguridad", "issuer": "IngeLearn", "date": "2025" },
     "3": { "name": "Programación en Python", "issuer": "Talento Tech", "date": "2024" },
     "4": { "name": "Análisis de Datos", "issuer": "SENA", "date": "2021" },
@@ -259,6 +279,13 @@
     "tagline": "Creando código con pasión 8-bit",
     "copyright": "Todos los derechos reservados.",
     "builtWith": "Construido con Angular & pasión Retro Gaming"
+  },
+  "a11y": {
+    "skip": "Saltar al contenido principal",
+    "navToggle": "Alternar navegación"
+  },
+  "timeline": {
+    "present": "Actualidad"
   },
   "language": {
     "toggle": "English"

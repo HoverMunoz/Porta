@@ -13,9 +13,15 @@
   "hero": {
     "greeting": "Hi, I'm",
     "tagline": "Software Developer",
-    "description": "Passionate about technology and software development, focused on building innovative solutions that create real impact.",
+    "description": "FullStack Developer focused on building innovative, scalable web applications with Angular, TypeScript, JavaScript, SQL databases and IT support.",
     "terminal": "terminal — $ ~/portfolio",
     "prompt": "visitor@portfolio:~$",
+    "scroll": "SCROLL",
+    "command": {
+      "whoami": "Hover Muñoz — Software Developer",
+      "profile": "FullStack development, SQL and IT support",
+      "status": "Available for software development opportunities"
+    },
     "buttons": {
       "cv": "Download CV",
       "projects": "View Projects",
@@ -36,7 +42,8 @@
     "email": "Email",
     "phone": "Phone",
     "location": "Location",
-    "availability": "Open to opportunities"
+    "availability": "Open to opportunities",
+    "availabilityLabel": "Availability"
   },
   "skills": {
     "title": "Skills",
@@ -45,7 +52,10 @@
     "frontend": "Frontend",
     "backend": "Backend",
     "databases": "Databases",
-    "tools": "Tools & Others"
+    "tools": "Tools & Others",
+    "showMore": "Show more",
+    "showLess": "Show less",
+    "additionalLabel": "Additional technologies"
   },
   "softSkills": [
     "Teamwork and Collaboration",
@@ -99,6 +109,11 @@
       "description": "Digitized the tracking of employee entry and exit times, replacing manual processes prone to errors and improving timekeeping accuracy for HR.",
       "features": ["Digital time tracking", "Error reduction vs. manual logs", "HR data management support"]
     },
+    "status": {
+      "completed": "Completed",
+      "in-progress": "In Progress",
+      "planned": "Planned"
+    },
     "2": {
       "title": "Legal Norms & Jurisprudence Platform (mipracticalaboral.com)",
       "description": "Developed a user-friendly web interface for visualizing legal norms, jurisprudence matrices, and articles, enhancing usability and access to legal information.",
@@ -121,7 +136,7 @@
         "Diagnosed and prioritized critical system errors, achieving a 40% reduction in Mean Time To Resolution (MTTR) through runbook standardization and alert automation.",
         "Collaborated cross-functionally with Development, QA, and Operations teams to validate patches, monitor deployments, and ensure system stability during peak demand."
       ],
-      "technologies": ['ITSM', 'SQL', 'Windows', 'Office 365', 'APIs'],
+      "technologies": ["ITSM","SQL", "Windows", "Office 365", "APIs"],
       "achievements": []
     },
     "2": {
@@ -131,7 +146,7 @@
         "Handled a high volume of commercial interactions using an internal CRM, consolidating histories and following up on complex cases.",
         "Optimized resolution times through early ticket classification and efficient escalation to specialized technical areas."
       ],
-      "technologies": ['CRM'],
+      "technologies": ["CRM"],
       "achievements": []
     },
     "3": {
@@ -141,7 +156,7 @@
         "Designed and developed responsive interfaces using Angular, JavaScript, HTML5/CSS3, and Bootstrap, achieving approximately a 25% improvement in initial load speed.",
         "Provided technical support for internal platforms, resolving incidents with a 99% first-contact resolution rate and documenting solutions in the Knowledge Base (KB)."
       ],
-      "technologies": ['Angular', 'JavaScript', 'HTML5', 'CSS3', 'Bootstrap', 'SQL', 'KB'],
+      "technologies": ["Angular", "JavaScript", "HTML5", "CSS3", "Bootstrap", "SQL", "KB"],
       "achievements": []
     },
     "4": {
@@ -151,10 +166,10 @@
         "Implemented optimized UI/UX for a vehicle management platform, updating over 50,000 monthly records with consistency validation and zero critical errors.",
         "Reduced recurring internal user support tickets by 30% through targeted training and automated report generation."
       ],
-      "technologies": ['Angular', 'JavaScript', 'UI/UX', 'SQL', 'Volkswagen'],
+      "technologies": ["Angular", "JavaScript", "UI/UX", "SQL", "Volkswagen"],
       "achievements": []
     },
-     {
+     "5": {
       "id": "5",
       "company": "ETB (Empresa de Telecomunicaciones de Bogotá)",
       "position": "Software Developer (Intern)",
@@ -163,7 +178,7 @@
         "Participated in the migration from MySQL to Oracle with zero data loss, optimizing indexes and stored procedures that improved database performance by approximately 35%.",
         "Redesigned the alert interface with a focus on UX/UI, resulting in reduced alert latency and improved operational response times."
       ],
-      "technologies": ['PHP', 'MySQL', 'Oracle', 'SQL', 'Bootstrap', 'Java'],
+      "technologies": ["PHP", "MySQL", "Oracle", "SQL", "Bootstrap", "Java"],
       "achievements": []
     }
   },
@@ -193,6 +208,11 @@
     "title": "Training",
     "subtitle": "Courses and certifications",
     "1": { "name": "Fundamentals of Artificial Intelligence (AI)", "issuer": "Big School", "date": "2025" },
+    "status": {
+      "current": "Current",
+      "valid": "Valid",
+      "expired": "Expired"
+    },
     "2": { "name": "Cybersecurity", "issuer": "IngeLearn", "date": "2025" },
     "3": { "name": "Programming in Python", "issuer": "Talento Tech", "date": "2024" },
     "4": { "name": "Data Analysis", "issuer": "SENA", "date": "2021" },
@@ -259,6 +279,13 @@
     "tagline": "Crafting code with 8-bit passion",
     "copyright": "All rights reserved.",
     "builtWith": "Built with Angular & Retro Gaming passion"
+  },
+  "a11y": {
+    "skip": "Skip to main content",
+    "navToggle": "Toggle navigation"
+  },
+  "timeline": {
+    "present": "Present"
   },
   "language": {
     "toggle": "Español"
