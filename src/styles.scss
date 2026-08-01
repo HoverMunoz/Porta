@@ -3,6 +3,48 @@
 @use 'styles/typography';
 @use 'styles/bootstrap-overrides';
 
+:root {
+  --bg-primary: #0a0a1a;
+  --bg-secondary: #12122a;
+  --bg-tertiary: #1a1a3a;
+  --bg-card: #16163a;
+  --text-primary: #e0e0ff;
+  --text-secondary: #a0a0c0;
+  --text-muted: #7d7da8;
+  --accent-primary: #ff2d95;
+  --accent-secondary: #00d4ff;
+  --accent-success: #00ff41;
+  --border-color: rgba(255, 45, 149, 0.3);
+  --border-light: rgba(255, 45, 149, 0.15);
+  --header-bg: rgba(10, 10, 26, 0.95);
+  --header-bg-scrolled: rgba(10, 10, 26, 0.98);
+  --card-bg: #16163a;
+  --section-alt-bg: #0f0f1f;
+  --form-bg: #16163a;
+  --placeholder-color: #7d7da8;
+  --shadow-primary: rgba(255, 45, 149, 0.15);
+  --shadow-secondary: rgba(0, 212, 255, 0.05);
+  --shadow-neon: 0 0 15px rgba(255, 45, 149, 0.15);
+  --shadow-header: 0 4px 20px rgba(0, 0, 0, 0.3);
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  --spacing-1: 0.25rem;
+  --spacing-2: 0.5rem;
+  --spacing-3: 1rem;
+  --spacing-4: 1.5rem;
+  --spacing-5: 2rem;
+  --spacing-6: 3rem;
+  --spacing-7: 4rem;
+  --spacing-8: 5rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -12,10 +54,56 @@ body {
   padding: 0;
   overflow-x: hidden;
   min-height: 100vh;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
 }
 
-* {
-  box-sizing: border-box;
+:focus-visible {
+  outline: 2px solid var(--accent-secondary);
+  outline-offset: 2px;
+}
+
+/* Floating Card hover effect */
+.card-hover {
+  position: relative;
+  z-index: 0;
+  transform: translateZ(0);
+  will-change: transform;
+  transition: transform 0.28s cubic-bezier(0.25, 0.8, 0.25, 1),
+              box-shadow 0.28s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card-hover:hover {
+    transform: translateY(-6px) scale(1.04);
+    box-shadow: 0 0 24px var(--shadow-primary),
+                0 0 40px var(--shadow-secondary),
+                0 16px 32px rgba(0, 0, 0, 0.35);
+    z-index: 3;
+  }
+}
+
+@media (hover: none) {
+  .card-hover:active,
+  .card-hover:focus,
+  .card-hover:focus-within {
+    transform: translateY(-4px) scale(1.03);
+    box-shadow: 0 0 20px var(--shadow-primary),
+                0 0 32px var(--shadow-secondary),
+                0 12px 24px rgba(0, 0, 0, 0.3);
+    z-index: 3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 @include scrollbar;

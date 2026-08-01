@@ -23,11 +23,18 @@
           "options": {
             "browser": "src/main.ts",
             "tsConfig": "tsconfig.app.json",
+            "polyfills": ["zone.js"],
             "inlineStyleLanguage": "scss",
+            "baseHref": "/",
             "assets": [
               {
                 "glob": "**/*",
                 "input": "public"
+              },
+              {
+                "glob": "**/*",
+                "input": "src/assets",
+                "output": "/assets"
               }
             ],
             "styles": [
@@ -38,6 +45,7 @@
           },
           "configurations": {
             "production": {
+              "baseHref": "/Porta/",
               "optimization": true,
               "outputHashing": "all",
               "sourceMap": false,
@@ -46,22 +54,23 @@
               "budgets": [
                 {
                   "type": "initial",
-                  "maximumWarning": "600kB",
-                  "maximumError": "1MB"
+                  "maximumWarning": "1MB",
+                  "maximumError": "2MB"
                 },
                 {
                   "type": "anyComponentStyle",
-                  "maximumWarning": "6kB",
-                  "maximumError": "12kB"
+                  "maximumWarning": "20kB",
+                  "maximumError": "50kB"
                 },
                 {
                   "type": "anyScript",
-                  "maximumWarning": "150kB",
-                  "maximumError": "300kB"
+                  "maximumWarning": "300kB",
+                  "maximumError": "500kB"
                 }
               ]
             },
             "development": {
+              "baseHref": "/",
               "optimization": false,
               "extractLicenses": false,
               "sourceMap": true

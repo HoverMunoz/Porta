@@ -20,6 +20,7 @@ export interface Project {
   image: string;
   imageAlt: string;
   featured: boolean;
+  features?: string[];
 }
 
 export interface Experience {
@@ -87,10 +88,15 @@ export interface PortfolioData {
     linkedin: string;
     twitter?: string;
     email: string;
-    phone?: string;
+    phone: string;
+    phone2?: string;
     availability: string;
+    cvUrl?: string;
   };
   skills: Skill[];
+  softSkills: string[];
+  languages: { language: string; level: string; description?: string }[];
+  professionalObjective: string;
   projects: Project[];
   experience: Experience[];
   education: Education[];

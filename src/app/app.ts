@@ -1,17 +1,21 @@
-import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component, inject } from '@angular/core';
+import { TranslateModule } from '@ngx-translate/core';
 import { HeaderComponent } from './layout/header.component';
 import { FooterComponent } from './layout/footer.component';
+import { HomeComponent } from './features/home/home.component';
+import { AnimatedBackgroundComponent } from './shared/components/animated-background.component';
+import { NavigationService } from './core/services/navigation.service';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, HeaderComponent, FooterComponent],
+  imports: [HeaderComponent, FooterComponent, HomeComponent, AnimatedBackgroundComponent, TranslateModule],
   template: `
-    <a href="#main-content" class="skip-link" (click)="skipToContent($event)">Skip to main content</a>
+    <app-animated-background></app-animated-background>
+    <a href="#main-content" class="skip-link" (click)="skipToContent($event)">{{ 'a11y.skip' | translate }}</a>
     <app-header></app-header>
     <main id="main-content" class="main-content" role="main">
-      <router-outlet></router-outlet>
+      <app-home></app-home>
     </main>
     <app-footer></app-footer>
   `,
@@ -22,7 +26,7 @@ import { FooterComponent } from './layout/footer.component';
       left: 0;
       z-index: 10000;
       padding: 0.5rem 1rem;
-      background: #ff2d95;
+      background: var(--accent-primary);
       color: #fff;
       font-family: 'Share Tech Mono', monospace;
       font-size: 0.85rem;
@@ -31,15 +35,17 @@ import { FooterComponent } from './layout/footer.component';
     }
     .skip-link:focus {
       top: 0;
-      outline: 2px solid #00d4ff;
+      outline: 2px solid var(--accent-secondary);
+      outline-offset: 2px;
     }
     .main-content {
       min-height: calc(100vh - 120px);
-      padding-top: 60px;
     }
   `]
 })
 export class App {
+  private navigation = inject(NavigationService);
+
   protected skipToContent(event: Event): void {
     event.preventDefault();
     const main = document.getElementById('main-content');

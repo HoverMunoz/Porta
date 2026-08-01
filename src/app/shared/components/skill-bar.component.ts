@@ -38,37 +38,37 @@ import { Component, input } from '@angular/core';
       gap: 0.5rem;
     }
     .skill-info i {
-      color: #00d4ff;
+      color: var(--accent-secondary);
       width: 1.2rem;
       text-align: center;
     }
     .skill-name {
       font-family: 'Share Tech Mono', monospace;
       font-size: 0.85rem;
-      color: #e0e0ff;
+      color: var(--text-primary);
     }
     .skill-level {
       font-family: 'Press Start 2P', cursive;
       font-size: 0.55rem;
-      color: #ff2d95;
+      color: var(--accent-primary);
     }
     .skill-bar {
       height: 8px;
-      background: #1a1a3a;
+      background: var(--bg-tertiary);
       border-radius: 4px;
       overflow: hidden;
-      border: 1px solid rgba(255, 45, 149, 0.2);
+      border: 1px solid var(--border-light);
     }
     .skill-fill {
       height: 100%;
-      background: linear-gradient(90deg, #ff2d95, #00d4ff);
+      background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
       border-radius: 4px;
       transition: width 1s ease;
-      box-shadow: 0 0 8px rgba(255, 45, 149, 0.4);
+      box-shadow: 0 0 8px color-mix(in srgb, var(--accent-primary) 40%, transparent);
     }
     .skill-description {
       font-size: 0.75rem;
-      color: #606080;
+      color: var(--text-muted);
       margin: 0.25rem 0 0;
       line-height: 1.4;
     }

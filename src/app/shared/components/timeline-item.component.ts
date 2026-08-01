@@ -1,22 +1,24 @@
 import { Component, input } from '@angular/core';
+import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-timeline-item',
   standalone: true,
+  imports: [TranslateModule],
   template: `
     <div class="timeline-item">
       <div class="timeline-dot"></div>
-      <div class="timeline-content">
+      <div class="timeline-content card-hover">
         <div class="timeline-header">
           <h3 class="timeline-title">{{ title() }}</h3>
           <span class="timeline-subtitle">{{ subtitle() }}</span>
         </div>
         <p class="timeline-date">
-          <i class="fa fa-calendar"></i>
-          {{ dateStart() }} &mdash; {{ dateEnd() || 'Present' }}
+          <i class="fa fa-calendar" aria-hidden="true"></i>
+          {{ dateStart() }} &mdash; {{ dateEnd() || ('timeline.present' | translate) }}
           @if (location()) {
             <span class="timeline-location">
-              <i class="fa fa-map-marker"></i> {{ location() }}
+              <i class="fa fa-map-marker" aria-hidden="true"></i> {{ location() }}
             </span>
           }
         </p>
@@ -37,10 +39,10 @@ import { Component, input } from '@angular/core';
     .timeline-item {
       position: relative;
       padding-left: 2rem;
-      padding-bottom: 2rem;
-      border-left: 2px solid rgba(255, 45, 149, 0.3);
+      padding-bottom: var(--spacing-5);
+      border-left: 2px solid var(--border-color);
     }
-    .timeline-item:last-child {
+    :host:last-child .timeline-item {
       border-left-color: transparent;
       padding-bottom: 0;
     }
@@ -50,19 +52,15 @@ import { Component, input } from '@angular/core';
       top: 0;
       width: 10px;
       height: 10px;
-      background: #ff2d95;
+      background: var(--accent-primary);
       border-radius: 50%;
-      box-shadow: 0 0 10px rgba(255, 45, 149, 0.6);
+      box-shadow: 0 0 10px color-mix(in srgb, var(--accent-primary) 60%, transparent);
     }
     .timeline-content {
-      background: #16163a;
-      border: 1px solid rgba(255, 45, 149, 0.15);
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
       border-radius: 8px;
       padding: 1.25rem;
-      transition: box-shadow 0.3s ease;
-    }
-    .timeline-content:hover {
-      box-shadow: 0 0 15px rgba(255, 45, 149, 0.15);
     }
     .timeline-header {
       margin-bottom: 0.5rem;
@@ -70,18 +68,18 @@ import { Component, input } from '@angular/core';
     .timeline-title {
       font-family: 'Press Start 2P', cursive;
       font-size: 0.6rem;
-      color: #e0e0ff;
+      color: var(--text-primary);
       margin: 0 0 0.25rem;
       line-height: 1.4;
     }
     .timeline-subtitle {
       font-size: 0.85rem;
-      color: #00d4ff;
+      color: var(--accent-secondary);
     }
     .timeline-date {
       font-family: 'Share Tech Mono', monospace;
       font-size: 0.7rem;
-      color: #606080;
+      color: var(--text-muted);
       margin-bottom: 0.75rem;
     }
     .timeline-date i {
@@ -92,7 +90,7 @@ import { Component, input } from '@angular/core';
     }
     .timeline-body {
       font-size: 0.8rem;
-      color: #a0a0c0;
+      color: var(--text-secondary);
       line-height: 1.6;
     }
     .timeline-body ::ng-deep ul {
@@ -112,10 +110,10 @@ import { Component, input } from '@angular/core';
       font-family: 'Share Tech Mono', monospace;
       font-size: 0.6rem;
       padding: 0.15rem 0.4rem;
-      background: rgba(0, 212, 255, 0.1);
-      border: 1px solid rgba(0, 212, 255, 0.15);
+      background: color-mix(in srgb, var(--accent-secondary) 10%, transparent);
+      border: 1px solid color-mix(in srgb, var(--accent-secondary) 15%, transparent);
       border-radius: 4px;
-      color: #00d4ff;
+      color: var(--accent-secondary);
     }
   `]
 })

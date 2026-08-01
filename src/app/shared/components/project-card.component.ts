@@ -1,53 +1,57 @@
 import { Component, input } from '@angular/core';
+import { TranslateModule } from '@ngx-translate/core';
 import { Project } from '../../models/portfolio.interface';
 
 @Component({
   selector: 'app-project-card',
   standalone: true,
+  imports: [TranslateModule],
   template: `
-    <div class="project-card" [class.featured]="featured()">
+    <div class="project-card card-hover" [class.featured]="featured()">
       <div class="card-glow"></div>
       <div class="card-header">
-        <span class="project-status" [class.completed]="project().status === 'completed'" [class.in-progress]="project().status === 'in-progress'" [class.planned]="project().status === 'planned'">{{ project().status }}</span>
+        <span class="project-status" [class.completed]="project().status === 'completed'" [class.in-progress]="project().status === 'in-progress'" [class.planned]="project().status === 'planned'">{{ 'projects.status.' + project().status | translate }}</span>
         <span class="project-date">{{ project().date }}</span>
       </div>
       <h3 class="project-title">{{ project().title }}</h3>
       <p class="project-description">{{ project().description }}</p>
-      <div class="project-techs">
-        @for (tech of project().technologies; track tech) {
-          <span class="tech-badge">{{ tech }}</span>
-        }
-      </div>
-      <div class="project-links">
-        @if (project().githubUrl) {
-          <a [href]="project().githubUrl" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm">
-            <i class="fa fa-github"></i> Source
-          </a>
-        }
-        @if (project().demoUrl) {
-          <a [href]="project().demoUrl" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
-            <i class="fa fa-external-link"></i> Demo
-          </a>
-        }
-      </div>
+       <div class="project-techs">
+         @for (tech of project().technologies; track tech) {
+           <span class="tech-badge">{{ tech }}</span>
+         }
+       </div>
+       @if (project().features?.length) {
+         <ul class="project-features">
+           @for (feature of project().features; track feature) {
+             <li>{{ feature }}</li>
+           }
+         </ul>
+       }
+       <div class="project-links">
+         @if (project().githubUrl) {
+            <a [href]="project().githubUrl" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm">
+              <i class="fa fa-github" aria-hidden="true"></i> {{ 'projects.viewCode' | translate }}
+            </a>
+          }
+          @if (project().demoUrl) {
+            <a [href]="project().demoUrl" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
+              <i class="fa fa-external-link" aria-hidden="true"></i> {{ 'projects.viewProject' | translate }}
+            </a>
+         }
+       </div>
     </div>
   `,
   styles: [`
     .project-card {
-      background: #16163a;
-      border: 1px solid rgba(255, 45, 149, 0.2);
+      background: var(--bg-card);
+      border: 1px solid color-mix(in srgb, var(--accent-primary) 20%, transparent);
       border-radius: 8px;
       padding: 1.5rem;
       position: relative;
       overflow: hidden;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
-    .project-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 0 20px rgba(255, 45, 149, 0.3);
     }
     .project-card.featured {
-      border-color: rgba(255, 45, 149, 0.5);
+      border-color: color-mix(in srgb, var(--accent-primary) 50%, transparent);
     }
     .card-glow {
       position: absolute;
@@ -55,7 +59,7 @@ import { Project } from '../../models/portfolio.interface';
       left: -50%;
       width: 200%;
       height: 200%;
-      background: radial-gradient(circle, rgba(255,45,149,0.05) 0%, transparent 70%);
+      background: radial-gradient(circle, color-mix(in srgb, var(--accent-primary) 5%, transparent) 0%, transparent 70%);
       pointer-events: none;
     }
     .card-header {
@@ -72,32 +76,32 @@ import { Project } from '../../models/portfolio.interface';
       text-transform: uppercase;
     }
     .project-status.completed {
-      background: rgba(0, 255, 65, 0.15);
-      color: #00ff41;
+      background: color-mix(in srgb, var(--accent-success) 15%, transparent);
+      color: var(--accent-success);
     }
     .project-status.in-progress {
-      background: rgba(0, 212, 255, 0.15);
-      color: #00d4ff;
+      background: color-mix(in srgb, var(--accent-secondary) 15%, transparent);
+      color: var(--accent-secondary);
     }
     .project-status.planned {
-      background: rgba(255, 215, 0, 0.15);
+      background: color-mix(in srgb, #ffd700 15%, transparent);
       color: #ffd700;
     }
     .project-date {
       font-family: 'Share Tech Mono', monospace;
       font-size: 0.7rem;
-      color: #606080;
+      color: var(--text-muted);
     }
     .project-title {
       font-family: 'Press Start 2P', cursive;
       font-size: 0.7rem;
-      color: #e0e0ff;
+      color: var(--text-primary);
       margin-bottom: 0.75rem;
       line-height: 1.4;
     }
     .project-description {
       font-size: 0.8rem;
-      color: #a0a0c0;
+      color: var(--text-secondary);
       line-height: 1.6;
       margin-bottom: 1rem;
     }
@@ -111,15 +115,27 @@ import { Project } from '../../models/portfolio.interface';
       font-family: 'Share Tech Mono', monospace;
       font-size: 0.65rem;
       padding: 0.2rem 0.5rem;
-      background: rgba(0, 212, 255, 0.1);
-      border: 1px solid rgba(0, 212, 255, 0.2);
+      background: color-mix(in srgb, var(--accent-secondary) 10%, transparent);
+      border: 1px solid color-mix(in srgb, var(--accent-secondary) 20%, transparent);
       border-radius: 4px;
-      color: #00d4ff;
+      color: var(--accent-secondary);
     }
-    .project-links {
-      display: flex;
-      gap: 0.5rem;
-    }
+     .project-features {
+       margin: 0 0 1rem;
+       padding: 0 0 0 1rem;
+       color: var(--text-secondary);
+       font-size: 0.75rem;
+       line-height: 1.5;
+     }
+
+     .project-features li {
+       margin-bottom: 0.25rem;
+     }
+
+     .project-links {
+       display: flex;
+       gap: 0.5rem;
+     }
   `]
 })
 export class ProjectCardComponent {

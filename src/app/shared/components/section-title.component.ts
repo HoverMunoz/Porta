@@ -23,26 +23,26 @@ import { Component, input } from '@angular/core';
     .section-number {
       font-family: 'Press Start 2P', cursive;
       font-size: 0.6rem;
-      color: rgba(255, 45, 149, 0.4);
+      color: color-mix(in srgb, var(--accent-primary) 40%, transparent);
       display: block;
       margin-bottom: 0.5rem;
     }
     .section-title {
       font-family: 'Press Start 2P', cursive;
       font-size: 1.2rem;
-      color: #e0e0ff;
+      color: var(--text-primary);
       margin-bottom: 0.75rem;
       text-transform: uppercase;
     }
     .section-subtitle {
       font-family: 'Share Tech Mono', monospace;
       font-size: 0.85rem;
-      color: #606080;
+      color: var(--text-muted);
       margin-bottom: 1.5rem;
       min-height: 1rem;
     }
     .section-subtitle.has-content {
-      color: #a0a0c0;
+      color: var(--text-secondary);
     }
     .section-divider {
       display: flex;
@@ -54,12 +54,12 @@ import { Component, input } from '@angular/core';
       display: block;
       width: 60px;
       height: 1px;
-      background: linear-gradient(90deg, transparent, #ff2d95, transparent);
+      background: linear-gradient(90deg, transparent, var(--accent-primary), transparent);
     }
     .divider-icon {
-      color: #ff2d95;
+      color: var(--accent-primary);
       font-size: 0.8rem;
-      text-shadow: 0 0 8px rgba(255, 45, 149, 0.6);
+      text-shadow: 0 0 8px color-mix(in srgb, var(--accent-primary) 60%, transparent);
     }
   `]
 })

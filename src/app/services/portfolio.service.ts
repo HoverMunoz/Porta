@@ -1,257 +1,343 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { Observable, of } from 'rxjs';
+import { map } from 'rxjs/operators';
+import { TranslateService } from '@ngx-translate/core';
 import { PortfolioData, Skill, Project, Experience, Education, Certification, Service } from '../models/portfolio.interface';
 
 @Injectable({
   providedIn: 'root'
 })
 export class PortfolioService {
+  private readonly translate = inject(TranslateService);
+
+  private translated(key: string): Observable<any> {
+    return this.translate.stream(key);
+  }
 
   private readonly data: PortfolioData = {
     profile: {
-      name: 'Porta',
-      title: 'Senior Software Engineer',
-      location: 'Remote / Worldwide',
-      bio: 'Desarrollador de software con más de 8 años de experiencia creando aplicaciones web escalables. Apasionado por la arquitectura limpia, el código de calidad y el diseño retro gaming. Especializado en Angular, TypeScript y tecnologías cloud-native.',
+      name: 'Hover Yuseth Muñoz Rodríguez',
+      title: 'Desarrollador de Software',
+      location: 'Calarcá, Quindío, Colombia',
+      bio: '',
       photo: 'assets/images/profile.jpg',
-      github: 'https://github.com/porta',
-      linkedin: 'https://linkedin.com/in/porta',
-      twitter: 'https://twitter.com/porta',
-      email: 'hello@porta.dev',
-      phone: '+1 (555) 123-4567',
-      availability: 'Open to opportunities'
+      github: 'https://github.com/HoverMunoz',
+      linkedin: 'https://linkedin.com/in/hoverm',
+      email: 'sb.e.hoveryusethmunoz@gmail.com',
+      phone: '315 209 5243',
+      phone2: '301 661 7894',
+      availability: 'Open to opportunities',
+      cvUrl: 'assets/cv/HoverMunoz_CV.pdf'
     },
     socialLinks: {
-      github: 'https://github.com/porta',
-      linkedin: 'https://linkedin.com/in/porta',
-      twitter: 'https://twitter.com/porta',
-      email: 'hello@porta.dev'
+      github: 'https://github.com/HoverMunoz',
+      linkedin: 'https://linkedin.com/in/hoverm',
+      email: 'sb.e.hoveryusethmunoz@gmail.com'
     },
     skills: [
-      { id: '1', name: 'Angular', category: 'Frontend', level: 95, icon: 'fa-brands fa-angular', description: 'Expert in Angular 2+, including standalone components, signals, and state management', yearsOfExperience: 7 },
-      { id: '2', name: 'TypeScript', category: 'Languages', level: 95, icon: 'fa-brands fa-typescript', description: 'Strong typing, generics, advanced patterns, and strict mode', yearsOfExperience: 7 },
-      { id: '3', name: 'React', category: 'Frontend', level: 80, icon: 'fa-brands fa-react', description: 'Hooks, context API, Next.js, and server components', yearsOfExperience: 4 },
-      { id: '4', name: 'Node.js', category: 'Backend', level: 85, icon: 'fa-brands fa-node-js', description: 'REST APIs, microservices, Express, NestJS, and serverless', yearsOfExperience: 6 },
-      { id: '5', name: 'Python', category: 'Languages', level: 75, icon: 'fa-brands fa-python', description: 'Django, FastAPI, data processing, and automation scripts', yearsOfExperience: 4 },
-      { id: '6', name: 'Docker', category: 'DevOps', level: 80, icon: 'fa-brands fa-docker', description: 'Containerization, multi-stage builds, Docker Compose, and orchestration', yearsOfExperience: 5 },
-      { id: '7', name: 'PostgreSQL', category: 'Backend', level: 85, icon: 'fa-solid fa-database', description: 'Database design, query optimization, migrations, and replication', yearsOfExperience: 6 },
-      { id: '8', name: 'RxJS', category: 'Frontend', level: 90, icon: 'fa-solid fa-random', description: 'Reactive programming, operators, subjects, and state management', yearsOfExperience: 6 },
-      { id: '9', name: 'AWS', category: 'DevOps', level: 75, icon: 'fa-brands fa-aws', description: 'Lambda, S3, DynamoDB, ECS, CloudFormation, and CI/CD pipelines', yearsOfExperience: 5 },
-      { id: '10', name: 'CSS/SCSS', category: 'Frontend', level: 90, icon: 'fa-brands fa-css3-alt', description: 'Animations, responsive design, CSS Grid, Flexbox, and preprocessors', yearsOfExperience: 8 },
-      { id: '11', name: 'GraphQL', category: 'Backend', level: 70, icon: 'fa-solid fa-project-diagram', description: 'Apollo, schema design, resolvers, and real-time subscriptions', yearsOfExperience: 3 },
-      { id: '12', name: 'Git', category: 'Tools', level: 90, icon: 'fa-brands fa-git-alt', description: 'Version control, branching strategies, code review, and CI integration', yearsOfExperience: 8 }
+      // Frontend
+      { id: '1', name: 'Angular', category: 'Frontend', level: 88, icon: 'fa fa-code', description: '', yearsOfExperience: 5 },
+      { id: '2', name: 'React', category: 'Frontend', level: 50, icon: 'fa fa-code', description: '', yearsOfExperience: 1 },
+      { id: '3', name: 'JavaScript', category: 'Frontend', level: 85, icon: 'fa fa-file-code-o', description: '', yearsOfExperience: 7 },
+      { id: '4', name: 'TypeScript', category: 'Frontend', level: 80, icon: 'fa fa-code', description: '', yearsOfExperience: 5 },
+      { id: '5', name: 'HTML5', category: 'Frontend', level: 90, icon: 'fa fa-html5', description: '', yearsOfExperience: 8 },
+      { id: '6', name: 'CSS3', category: 'Frontend', level: 88, icon: 'fa fa-css3', description: '', yearsOfExperience: 8 },
+      { id: '7', name: 'SCSS', category: 'Frontend', level: 80, icon: 'fa fa-code', description: '', yearsOfExperience: 5 },
+      { id: '8', name: 'Bootstrap', category: 'Frontend', level: 85, icon: 'fa fa-th', description: '', yearsOfExperience: 6 },
+      { id: '9', name: 'Responsive Design', category: 'Frontend', level: 85, icon: 'fa fa-mobile', description: '', yearsOfExperience: 6 },
+      // Backend
+      { id: '10', name: 'Java', category: 'Backend', level: 65, icon: 'fa fa-coffee', description: '', yearsOfExperience: 3 },
+      { id: '11', name: 'PHP', category: 'Backend', level: 60, icon: 'fa fa-terminal', description: '', yearsOfExperience: 3 },
+      { id: '12', name: 'Python', category: 'Backend', level: 45, icon: 'fa fa-cogs', description: '', yearsOfExperience: 1 },
+      // Databases
+      { id: '13', name: 'MySQL', category: 'Databases', level: 75, icon: 'fa fa-database', description: '', yearsOfExperience: 5 },
+      { id: '14', name: 'SQL Server', category: 'Databases', level: 60, icon: 'fa fa-server', description: '', yearsOfExperience: 2 },
+      { id: '15', name: 'Oracle', category: 'Databases', level: 65, icon: 'fa fa-database', description: '', yearsOfExperience: 2 },
+      { id: '16', name: 'PL/SQL', category: 'Databases', level: 65, icon: 'fa fa-code', description: '', yearsOfExperience: 2 },
+      // Tools
+      { id: '17', name: 'Git', category: 'Tools', level: 75, icon: 'fa fa-git', description: '', yearsOfExperience: 5 },
+      { id: '18', name: 'GitHub', category: 'Tools', level: 75, icon: 'fa fa-github', description: '', yearsOfExperience: 5 },
+      { id: '19', name: 'Office 365', category: 'Tools', level: 80, icon: 'fa fa-building', description: '', yearsOfExperience: 6 },
+      { id: '20', name: 'Windows', category: 'Tools', level: 85, icon: 'fa fa-windows', description: '', yearsOfExperience: 10 },
+      { id: '21', name: 'CRM', category: 'Tools', level: 65, icon: 'fa fa-users', description: '', yearsOfExperience: 3 },
+      { id: '22', name: 'ITSM', category: 'Tools', level: 60, icon: 'fa fa-cog', description: '', yearsOfExperience: 2 }
     ],
+    softSkills: [
+      'Resolución de problemas', 'Pensamiento analítico', 'Trabajo en equipo',
+      'Comunicación efectiva', 'Aprendizaje continuo', 'Adaptabilidad',
+      'Organización', 'Orientación a resultados', 'Responsabilidad'
+    ],
+    languages: [
+      { language: 'Español', level: 'Nativo', description: '' },
+      { language: 'Inglés', level: 'Intermedio (B1 - B2)', description: 'Capacidad para comprender documentación técnica y mantener comunicación profesional básica.' }
+    ],
+    professionalObjective: '',
     projects: [
       {
         id: '1',
-        title: 'Retro Dashboard',
-        description: 'A real-time monitoring dashboard with retro gaming aesthetics. Features live metrics, interactive charts, and a nostalgic CRT monitor effect.',
-        technologies: ['Angular', 'TypeScript', 'SCSS', 'RxJS', 'D3.js', 'WebSocket'],
-        githubUrl: 'https://github.com/porta/retro-dashboard',
-        demoUrl: 'https://retro-dashboard.porta.dev',
-        date: '2025-08-15',
+        title: '',
+        description: '',
+        technologies: ['Java', 'MySQL', 'HTML', 'CSS', 'JavaScript'],
+        githubUrl: '',
+        date: '2019-06',
         status: 'completed',
-        image: 'assets/images/projects/retro-dashboard.png',
-        imageAlt: 'Retro Dashboard screenshot',
+        image: 'assets/images/projects/placeholder.png',
+        imageAlt: '',
         featured: true
       },
       {
         id: '2',
-        title: 'Synthwave E-Commerce',
-        description: 'Full-featured e-commerce platform with synthwave design. Includes product catalog, cart, checkout, and admin panel.',
-        technologies: ['React', 'Next.js', 'TypeScript', 'PostgreSQL', 'Stripe', 'Tailwind'],
-        githubUrl: 'https://github.com/porta/synthwave-ecommerce',
-        demoUrl: 'https://synthwave-shop.porta.dev',
-        date: '2025-03-20',
+        title: '',
+        description: '',
+        technologies: ['Java', 'HTML', 'CSS', 'JavaScript', 'Oracle', 'PL/SQL'],
+        githubUrl: '',
+        date: '2019-03',
         status: 'completed',
-        image: 'assets/images/projects/synthwave-ecommerce.png',
-        imageAlt: 'Synthwave E-Commerce screenshot',
+        image: 'assets/images/projects/placeholder.png',
+        imageAlt: '',
         featured: true
       },
       {
         id: '3',
-        title: 'Pixel CI/CD',
-        description: 'A CI/CD pipeline visualizer with pixel art graphics. Monitor builds, deployments, and infrastructure in real-time.',
-        technologies: ['Node.js', 'TypeScript', 'React', 'Docker', 'GitHub Actions', 'WebSocket'],
-        githubUrl: 'https://github.com/porta/pixel-cicd',
-        demoUrl: 'https://pixel-cicd.porta.dev',
-        date: '2024-11-10',
+        title: '',
+        description: '',
+        technologies: ['Angular', 'JavaScript', 'Bootstrap', 'HTML', 'CSS', 'Git'],
+        githubUrl: '',
+        date: '2019-10',
         status: 'completed',
-        image: 'assets/images/projects/pixel-cicd.png',
-        imageAlt: 'Pixel CI/CD screenshot',
+        image: 'assets/images/projects/placeholder.png',
+        imageAlt: '',
         featured: true
-      },
-      {
-        id: '4',
-        title: 'Porta Portfolio',
-        description: 'This very portfolio! A professional showcase with retro gaming and synthwave aesthetics.',
-        technologies: ['Angular', 'TypeScript', 'SCSS', 'GSAP', 'Bootstrap 5'],
-        githubUrl: 'https://github.com/porta/porta',
-        demoUrl: 'https://porta.dev',
-        date: '2026-07-01',
-        status: 'in-progress',
-        image: 'assets/images/projects/porta-portfolio.png',
-        imageAlt: 'Porta Portfolio screenshot',
-        featured: true
-      },
-      {
-        id: '5',
-        title: 'Code Arena',
-        description: 'Real-time competitive coding platform with multiplayer support. Complete with matchmaking, leaderboards, and chat.',
-        technologies: ['Angular', 'Node.js', 'Socket.io', 'Redis', 'MongoDB', 'Docker'],
-        githubUrl: 'https://github.com/porta/code-arena',
-        date: '2026-01-05',
-        status: 'in-progress',
-        image: 'assets/images/projects/code-arena.png',
-        imageAlt: 'Code Arena screenshot',
-        featured: false
       }
     ],
     experience: [
       {
         id: '1',
-        company: 'TechCorp Inc.',
-        position: 'Senior Software Engineer',
-        location: 'San Francisco, CA (Remote)',
-        startDate: '2022-03-01',
-        current: true,
-        description: [
-          'Lead development of the next-generation dashboard platform serving 50K+ users',
-          'Architected micro-frontend system using Angular Module Federation',
-          'Mentored 5 junior developers through structured code reviews and pair programming',
-          'Reduced application bundle size by 40% through code splitting and lazy loading'
-        ],
-        technologies: ['Angular', 'TypeScript', 'RxJS', 'Node.js', 'AWS', 'Docker'],
-        achievements: [
-          'Received "Engineering Excellence" award Q4 2023',
-          'Led migration from Angular 12 to 19 affecting 200+ components',
-          'Designed and implemented CI/CD pipeline reducing deployment time by 60%'
-        ]
+        company: '',
+        position: '',
+        location: 'Colombia (Remoto)',
+        startDate: '2022-07',
+        current: false,
+        endDate: '2024-11',
+        description: [],
+        technologies: ['SQL', 'Windows', 'Office 365', 'ITSM'],
+        achievements: []
       },
       {
         id: '2',
-        company: 'StartupXYZ',
-        position: 'Full Stack Developer',
-        location: 'New York, NY',
-        startDate: '2019-06-01',
-        endDate: '2022-02-28',
+        company: '',
+        position: '',
+        location: 'Colombia',
+        startDate: '2021-10',
+        endDate: '2022-07',
         current: false,
-        description: [
-          'Built and maintained the core SaaS product from MVP to production with 10K+ users',
-          'Developed RESTful APIs using Node.js and Express with PostgreSQL',
-          'Implemented real-time features using WebSockets and Server-Sent Events',
-          'Created comprehensive component library used across 3 product lines'
-        ],
-        technologies: ['React', 'Node.js', 'PostgreSQL', 'Redis', 'Docker', 'AWS'],
-        achievements: [
-          'Early employee #5 — contributed to successful Series A funding',
-          'Reduced page load time by 55% through performance optimization',
-          'Built automated testing suite achieving 90% code coverage'
-        ]
+        description: [],
+        technologies: ['CRM'],
+        achievements: []
       },
       {
         id: '3',
-        company: 'WebAgency Pro',
-        position: 'Frontend Developer',
-        location: 'Austin, TX',
-        startDate: '2017-03-01',
-        endDate: '2019-05-31',
+        company: '',
+        position: '',
+        location: 'Colombia',
+        startDate: '2019-10',
+        endDate: '2021-08',
         current: false,
-        description: [
-          'Delivered 20+ client projects using Angular and React',
-          'Implemented responsive designs and accessibility standards (WCAG 2.1)',
-          'Built internal tools and reusable component library'
-        ],
-        technologies: ['Angular', 'React', 'SCSS', 'Bootstrap', 'JavaScript'],
-        achievements: [
-          'Achieved 98% client satisfaction score across all projects',
-          'Won "Developer of the Year" award in 2018'
-        ]
+        description: [],
+        technologies: ['Angular', 'HTML5', 'CSS3', 'Bootstrap', 'JavaScript'],
+        achievements: []
+      },
+      {
+        id: '4',
+        company: '',
+        position: '',
+        location: 'Colombia',
+        startDate: '2019-01',
+        endDate: '2019-07',
+        current: false,
+        description: [],
+        technologies: ['SQL', 'Java'],
+        achievements: []
       }
     ],
     education: [
       {
         id: '1',
-        institution: 'University of Technology',
-        degree: 'Bachelor of Science',
-        fieldOfStudy: 'Computer Science',
-        startDate: '2013-09-01',
-        endDate: '2017-06-30',
-        location: 'Boston, MA',
-        gpa: '3.8',
-        achievements: [
-          'Dean\'s List all semesters',
-          'Senior thesis on reactive programming patterns',
-          'ACM Programming Contest finalist'
-        ]
+        institution: '',
+        degree: '',
+        fieldOfStudy: 'Ingeniería de Sistemas',
+        startDate: '2024',
+        endDate: '2028',
+        location: 'Colombia',
+        achievements: []
+      },
+      {
+        id: '2',
+        institution: '',
+        degree: '',
+        fieldOfStudy: 'Programación de Software',
+        startDate: '2018',
+        endDate: '2019',
+        location: 'Colombia',
+        achievements: []
+      },
+      {
+        id: '3',
+        institution: '',
+        degree: '',
+        fieldOfStudy: 'Diseño e Integración Multimedia',
+        startDate: '2016',
+        endDate: '2017',
+        location: 'Colombia',
+        achievements: []
       }
     ],
     certifications: [
       {
         id: '1',
-        name: 'AWS Solutions Architect – Professional',
-        issuer: 'Amazon Web Services',
-        date: '2024-03-15',
-        credentialUrl: 'https://aws.amazon.com/certification/',
-        icon: 'fa-brands fa-aws',
-        status: 'current'
+        name: '',
+        issuer: 'Big School',
+        date: '2025',
+        credentialUrl: '',
+        icon: 'fa fa-lightbulb-o',
+        status: 'valid'
       },
       {
         id: '2',
-        name: 'Angular Certified Developer',
-        issuer: 'Google',
-        date: '2023-08-20',
-        credentialUrl: 'https://angular.dev/certification',
-        icon: 'fa-brands fa-angular',
-        status: 'current'
+        name: '',
+        issuer: 'IngeLearn',
+        date: '2025',
+        credentialUrl: '',
+        icon: 'fa fa-shield',
+        status: 'valid'
       },
       {
         id: '3',
-        name: 'Node.js Certified Developer',
-        issuer: 'OpenJS Foundation',
-        date: '2023-05-10',
-        credentialUrl: 'https://openjsf.org/certification',
-        icon: 'fa-brands fa-node-js',
-        status: 'current'
+        name: '',
+        issuer: 'Talento Tech',
+        date: '2024',
+        credentialUrl: '',
+        icon: 'fa fa-code',
+        status: 'valid'
       },
       {
         id: '4',
-        name: 'Google Cloud Professional',
-        issuer: 'Google Cloud',
-        date: '2022-11-01',
-        expirationDate: '2025-11-01',
-        credentialUrl: 'https://cloud.google.com/certification',
-        icon: 'fa-brands fa-google',
+        name: '',
+        issuer: 'SENA',
+        date: '2021',
+        credentialUrl: '',
+        icon: 'fa fa-line-chart',
+        status: 'valid'
+      },
+      {
+        id: '5',
+        name: '',
+        issuer: 'SENA',
+        date: '2020',
+        credentialUrl: '',
+        icon: 'fa fa-headphones',
+        status: 'valid'
+      },
+      {
+        id: '6',
+        name: '',
+        issuer: 'SENA',
+        date: '2020',
+        credentialUrl: '',
+        icon: 'fa fa-database',
+        status: 'valid'
+      },
+      {
+        id: '7',
+        name: '',
+        issuer: 'SENA',
+        date: '2019',
+        credentialUrl: '',
+        icon: 'fa fa-code',
         status: 'valid'
       }
     ],
     services: [
       {
         id: '1',
-        title: 'Web Development',
-        description: 'Full-stack web applications built with modern frameworks. From concept to deployment, I deliver production-ready solutions.',
-        icon: 'fa-solid fa-code',
-        price: 'Starting at $5,000',
-        duration: '2-6 weeks',
-        features: ['Custom architecture design', 'Responsive UI', 'RESTful APIs', 'Database design', 'CI/CD setup', 'Documentation']
+        title: '',
+        description: '',
+        icon: 'fa fa-laptop',
+        price: '',
+        duration: '',
+        features: []
       },
       {
         id: '2',
-        title: 'Technical Consulting',
-        description: 'Expert guidance on architecture, technology stack, and best practices for your projects.',
-        icon: 'fa-solid fa-lightbulb',
-        price: '$150/hour',
-        duration: 'Ongoing',
-        features: ['Code review', 'Architecture review', 'Tech stack advice', 'Performance audit', 'Security assessment', 'Team training']
+        title: '',
+        description: '',
+        icon: 'fa fa-globe',
+        price: '',
+        duration: '',
+        features: []
       },
       {
         id: '3',
-        title: 'UI/UX Implementation',
-        description: 'Pixel-perfect implementation of designs with attention to animation, accessibility and performance.',
-        icon: 'fa-solid fa-paint-brush',
-        price: 'Starting at $3,000',
-        duration: '1-4 weeks',
-        features: ['Component library', 'Animation system', 'Responsive design', 'Accessibility (WCAG)', 'Design system', 'Style guide']
+        title: '',
+        description: '',
+        icon: 'fa fa-database',
+        price: '',
+        duration: '',
+        features: []
+      },
+      {
+        id: '4',
+        title: '',
+        description: '',
+        icon: 'fa fa-wrench',
+        price: '',
+        duration: '',
+        features: []
+      },
+      {
+        id: '5',
+        title: '',
+        description: '',
+        icon: 'fa fa-life-ring',
+        price: '',
+        duration: '',
+        features: []
+      },
+      {
+        id: '6',
+        title: '',
+        description: '',
+        icon: 'fa fa-server',
+        price: '',
+        duration: '',
+        features: []
+      },
+      {
+        id: '7',
+        title: '',
+        description: '',
+        icon: 'fa fa-bolt',
+        price: '',
+        duration: '',
+        features: []
+      },
+      {
+        id: '8',
+        title: '',
+        description: '',
+        icon: 'fa fa-rocket',
+        price: '',
+        duration: '',
+        features: []
+      },
+      {
+        id: '9',
+        title: '',
+        description: '',
+        icon: 'fa fa-handshake-o',
+        price: '',
+        duration: '',
+        features: []
       }
     ]
   };
@@ -261,35 +347,164 @@ export class PortfolioService {
   }
 
   getProfile(): Observable<PortfolioData['profile']> {
-    return of(this.data.profile);
+    return this.translated('profile').pipe(
+      map(t => {
+        if (!t || typeof t !== 'object') return this.data.profile;
+        return {
+          ...this.data.profile,
+          name: t.name || this.data.profile.name,
+          title: t.title || this.data.profile.title,
+          bio: t.bio || this.data.profile.bio
+        };
+      })
+    );
   }
 
   getSkills(): Observable<Skill[]> {
-    return of(this.data.skills);
+    return this.translated('skillsList').pipe(
+      map(translated => {
+        if (!translated || typeof translated !== 'object') return this.data.skills;
+        return this.data.skills.map(skill => {
+          const t = translated[skill.id];
+          return t ? { ...skill, name: t.name || skill.name, description: t.description || skill.description } : skill;
+        });
+      })
+    );
+  }
+
+  getSoftSkills(): Observable<string[]> {
+    return this.translated('softSkills').pipe(
+      map(t => (Array.isArray(t) && t.length) ? t : this.data.softSkills)
+    );
+  }
+
+  getLanguages(): Observable<PortfolioData['languages']> {
+    return this.translated('languages').pipe(
+      map(t => {
+        if (!t || typeof t !== 'object') return this.data.languages;
+        const items: PortfolioData['languages'] = [];
+        for (let i = 1; i <= 2; i++) {
+          const lang = t[i.toString()];
+          if (lang) items.push(lang);
+        }
+        return items.length ? items : this.data.languages;
+      })
+    );
+  }
+
+  getProfessionalObjective(): Observable<string> {
+    return this.translated('professionalObjective').pipe(
+      map(t => (typeof t === 'string' && t) ? t : this.data.professionalObjective)
+    );
   }
 
   getProjects(): Observable<Project[]> {
-    return of(this.data.projects);
+    return this.translated('projects').pipe(
+      map(translated => {
+        if (!translated || typeof translated !== 'object') return this.data.projects;
+        return this.data.projects.map(project => {
+          const t = translated[project.id];
+          return t ? {
+            ...project,
+            title: t.title || project.title,
+            description: t.description || project.description,
+            features: Array.isArray(t.features) ? t.features : project.features
+          } : project;
+        });
+      })
+    );
   }
 
   getFeaturedProjects(): Observable<Project[]> {
-    return of(this.data.projects.filter(p => p.featured));
+    return this.getProjects().pipe(
+      map(projects => projects.filter(p => p.featured))
+    );
   }
 
   getExperience(): Observable<Experience[]> {
-    return of(this.data.experience);
+    return this.translated('experience').pipe(
+      map(translated => {
+        if (!translated || typeof translated !== 'object') return this.data.experience;
+        const base = this.data.experience;
+        const items: Experience[] = base.map(exp => {
+          const t = translated[exp.id];
+          if (!t) return exp;
+          return {
+            ...exp,
+            company: t.company || exp.company,
+            position: t.position || exp.position,
+            description: t.description || exp.description,
+            technologies: t.technologies || exp.technologies
+          };
+        });
+        const existingIds = new Set(base.map(e => e.id));
+        Object.keys(translated).forEach(id => {
+          if (existingIds.has(id)) return;
+          const t = translated[id];
+          if (!t || typeof t !== 'object') return;
+          items.push({
+            id,
+            company: t.company || '',
+            position: t.position || '',
+            location: 'Bogotá, Colombia',
+            startDate: '2018',
+            endDate: '2019',
+            current: false,
+            description: t.description || [],
+            technologies: t.technologies || [],
+            achievements: []
+          });
+        });
+        return items;
+      })
+    );
   }
 
   getEducation(): Observable<Education[]> {
-    return of(this.data.education);
+    return this.translated('education').pipe(
+      map(translated => {
+        if (!translated || typeof translated !== 'object') return this.data.education;
+        return this.data.education.map(edu => {
+          const t = translated[edu.id];
+          if (!t) return edu;
+          return { ...edu, degree: t.title || edu.degree, institution: t.institution || edu.institution, achievements: [t.detail] };
+        });
+      })
+    );
   }
 
   getCertifications(): Observable<Certification[]> {
-    return of(this.data.certifications);
+    return this.translated('training').pipe(
+      map(translated => {
+        if (!translated || typeof translated !== 'object') return this.data.certifications;
+        return this.data.certifications.map(cert => {
+          const t = translated[cert.id];
+          return t ? { ...cert, name: t.name || cert.name, issuer: t.issuer || cert.issuer } : cert;
+        });
+      })
+    );
+  }
+
+  getTraining(): Observable<Certification[]> {
+    return this.getCertifications();
   }
 
   getServices(): Observable<Service[]> {
-    return of(this.data.services);
+    return this.translated('services').pipe(
+      map(translated => {
+        if (!translated || typeof translated !== 'object') return this.data.services;
+        return this.data.services.map(svc => {
+          const t = translated[svc.id];
+          if (!t) return svc;
+          return {
+            ...svc,
+            title: t.title || svc.title,
+            description: t.description || svc.description,
+            features: t.features || svc.features
+          };
+        });
+      })
+    );
   }
 
   getSocialLinks(): Observable<PortfolioData['socialLinks']> {

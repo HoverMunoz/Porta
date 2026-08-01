@@ -1,0 +1,316 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "skills": "Skills",
+    "projects": "Projects",
+    "experience": "Experience",
+    "education": "Education",
+    "training": "Training",
+    "services": "Services",
+    "contact": "Contact"
+  },
+  "hero": {
+    "greeting": "Hi, I'm",
+    "tagline": "Software Developer",
+    "description": "FullStack Developer focused on building innovative, scalable web applications with Angular, TypeScript, JavaScript, SQL databases and IT support.",
+    "terminal": "terminal — $ ~/portfolio",
+    "prompt": "visitor@portfolio:~$",
+    "scroll": "SCROLL",
+    "command": {
+      "whoami": "Hover Muñoz — Software Developer",
+      "profile": "FullStack development, SQL and IT support",
+      "status": "Available for software development opportunities"
+    },
+    "buttons": {
+      "cv": "Download CV",
+      "projects": "View Projects",
+      "contact": "Contact Me"
+    }
+  },
+  "profile": {
+    "name": "Hover Muñoz",
+    "title": "Software Developer",
+    "bio": "Software Developer with experience combining FullStack development and efficient database management (SQL, Oracle, MySQL). Solid background in IT Support, resolving complex technical incidents and optimizing user experience. Seeking to apply analytical and problem-solving skills in developing innovative solutions, with a strong focus on performance optimization and adopting new technologies. Proficient in creating responsive interfaces and managing information systems."
+  },
+  "professionalObjective": "To secure a Software Developer position that leverages my FullStack experience and database skills, focusing on backend development and system optimization. Actively seeking technical challenges that drive continuous learning and the adoption of emerging technologies (including AI). My goal is to contribute to the creation of robust and scalable solutions, applying a versatile and collaborative approach in high-performing teams.",
+  "about": {
+    "title": "About Me",
+    "subtitle": "A little more about me",
+    "objective": "Professional Objective",
+    "connect": "Let's Connect",
+    "email": "Email",
+    "phone": "Phone",
+    "location": "Location",
+    "availability": "Open to opportunities",
+    "availabilityLabel": "Availability"
+  },
+  "skills": {
+    "title": "Skills",
+    "subtitle": "My technical knowledge",
+    "softTitle": "Soft Skills",
+    "frontend": "Frontend",
+    "backend": "Backend",
+    "databases": "Databases",
+    "tools": "Tools & Others",
+    "showMore": "Show more",
+    "showLess": "Show less",
+    "additionalLabel": "Additional technologies"
+  },
+  "softSkills": [
+    "Teamwork and Collaboration",
+    "Adaptive Technical Communication",
+    "Technical Problem-Solving",
+    "Continuous Learning and Adaptability",
+    "Results Orientation",
+    "Analytical Thinking",
+    "Organization",
+    "Responsibility",
+    "Efficient Incident Management"
+  ],
+  "languages": {
+    "title": "Languages",
+    "1": { "language": "Spanish", "level": "Native", "description": "" },
+    "2": { "language": "English", "level": "Intermediate (B1 - B2)", "description": "Understanding of technical documentation and basic professional communication." }
+  },
+  "skillsList": {
+    "1": { "name": "Angular", "description": "Frontend framework for developing interactive and responsive web applications (Experience in data management and inquiry projects)." },
+    "2": { "name": "React", "description": "Library for building user interfaces (UI)." },
+    "3": { "name": "JavaScript", "description": "Core programming language for frontend and backend web development." },
+    "4": { "name": "TypeScript", "description": "Typed superset of JavaScript that improves code scalability and maintainability." },
+    "5": { "name": "HTML5", "description": "Standard markup language for the structure of web content." },
+    "6": { "name": "CSS3", "description": "Cascading Style Sheets language for visual design and web page presentation." },
+    "7": { "name": "SCSS", "description": "CSS preprocessor that adds features like variables and nesting." },
+    "8": { "name": "Bootstrap", "description": "CSS framework for responsive design and rapid web interface development." },
+    "9": { "name": "Responsive Design", "description": "Web design techniques for adaptability across various devices and screen sizes." },
+    "10": { "name": "Java", "description": "Robust object-oriented programming language used in enterprise applications and backend development." },
+    "11": { "name": "PHP", "description": "Server-side scripting language used in dynamic web application development (Employee Registration System)." },
+    "12": { "name": "Python", "description": "General-purpose programming language used for scripting, data analysis, and backend development." },
+    "13": { "name": "MySQL", "description": "Relational database management system (RDBMS), supporting queries, optimization, and migration." },
+    "14": { "name": "SQL Server", "description": "Microsoft's relational database management system." },
+    "15": { "name": "Oracle", "description": "Enterprise relational database management system. Experience in migration and query optimization." },
+    "16": { "name": "PL/SQL", "description": "Oracle's procedural language for creating stored procedures and triggers." },
+    "17": { "name": "Git", "description": "Distributed version control system, essential for collaborative software development." },
+    "18": { "name": "GitHub", "description": "Collaboration platform and source code hosting based on Git." },
+    "19": { "name": "Office 365", "description": "Microsoft's cloud-based productivity and collaboration suite." },
+    "20": { "name": "Windows", "description": "Microsoft operating system, primary environment for development and operations." },
+    "21": { "name": "CRM", "description": "Customer Relationship Management systems." },
+    "22": { "name": "ITSM", "description": "IT Service Management systems." },
+    "23": { "name": "AI (Learning)", "description": "Active exploration and installation of AI tools (Ollama, llamaCPP) for local development and coding support." }
+  },
+  "projects": {
+    "title": "Projects",
+    "subtitle": "Showcasing my work and technical skills",
+    "viewProject": "View Project",
+    "viewCode": "View Code",
+    "technologies": "Technologies",
+    "1": {
+      "title": "Employee Management System (Entry/Exit)",
+      "description": "Digitized the tracking of employee entry and exit times, replacing manual processes prone to errors and improving timekeeping accuracy for HR.",
+      "features": ["Digital time tracking", "Error reduction vs. manual logs", "HR data management support"]
+    },
+    "status": {
+      "completed": "Completed",
+      "in-progress": "In Progress",
+      "planned": "Planned"
+    },
+    "2": {
+      "title": "Legal Norms & Jurisprudence Platform (mipracticalaboral.com)",
+      "description": "Developed a user-friendly web interface for visualizing legal norms, jurisprudence matrices, and articles, enhancing usability and access to legal information.",
+      "features": ["Responsive Frontend Development", "Angular & Bootstrap Implementation", "Intuitive Data Visualization", "Legal Information Hub"]
+    },
+    "3": {
+      "title": "Database Optimization (MySQL to Oracle Migration)",
+      "description": "Contributed to the migration of a MySQL database to Oracle for an employee management application, optimizing queries and preparing the system for massive enterprise data load.",
+      "features": ["Database Migration Expertise", "MySQL to Oracle Transition", "Query Optimization (SQL)", "Scalability Preparation"]
+    }
+  },
+  "experience": {
+    "title": "Experience",
+    "subtitle": "My professional journey",
+    "1": {
+      "company": "Axity",
+      "position": "Operations Analyst / Application Support",
+      "description": [
+        "Efficiently managed and resolved an average of +150 monthly incidents for the Homecenter client, consistently exceeding 95% SLA compliance.",
+        "Diagnosed and prioritized critical system errors, achieving a 40% reduction in Mean Time To Resolution (MTTR) through runbook standardization and alert automation.",
+        "Collaborated cross-functionally with Development, QA, and Operations teams to validate patches, monitor deployments, and ensure system stability during peak demand."
+      ],
+      "technologies": ["ITSM","SQL", "Windows", "Office 365", "APIs"],
+      "achievements": []
+    },
+    "2": {
+      "company": "Contactamos SAS",
+      "position": "Telephone Support Operator",
+      "description": [
+        "Handled a high volume of commercial interactions using an internal CRM, consolidating histories and following up on complex cases.",
+        "Optimized resolution times through early ticket classification and efficient escalation to specialized technical areas."
+      ],
+      "technologies": ["CRM"],
+      "achievements": []
+    },
+    "3": {
+      "company": "Soluciones 360 SAS",
+      "position": "Frontend Developer / Technical Support",
+      "description": [
+        "Designed and developed responsive interfaces using Angular, JavaScript, HTML5/CSS3, and Bootstrap, achieving approximately a 25% improvement in initial load speed.",
+        "Provided technical support for internal platforms, resolving incidents with a 99% first-contact resolution rate and documenting solutions in the Knowledge Base (KB)."
+      ],
+      "technologies": ["Angular", "JavaScript", "HTML5", "CSS3", "Bootstrap", "SQL", "KB"],
+      "achievements": []
+    },
+    "4": {
+      "company": "Soluciones 360 SAS",
+      "position": "Junior Frontend Developer",
+      "description": [
+        "Implemented optimized UI/UX for a vehicle management platform, updating over 50,000 monthly records with consistency validation and zero critical errors.",
+        "Reduced recurring internal user support tickets by 30% through targeted training and automated report generation."
+      ],
+      "technologies": ["Angular", "JavaScript", "UI/UX", "SQL", "Volkswagen"],
+      "achievements": []
+    },
+     "5": {
+      "id": "5",
+      "company": "ETB (Empresa de Telecomunicaciones de Bogotá)",
+      "position": "Software Developer (Intern)",
+      "description": [
+        "Developed a web application for access control for over 2,000 employees, automating processes and reducing registration times by 60%.",
+        "Participated in the migration from MySQL to Oracle with zero data loss, optimizing indexes and stored procedures that improved database performance by approximately 35%.",
+        "Redesigned the alert interface with a focus on UX/UI, resulting in reduced alert latency and improved operational response times."
+      ],
+      "technologies": ["PHP", "MySQL", "Oracle", "SQL", "Bootstrap", "Java"],
+      "achievements": []
+    }
+  },
+  "education": {
+    "title": "Education",
+    "subtitle": "My academic background",
+    "1": {
+      "title": "Systems Engineering",
+      "institution": "Corporación Universitaria Remington",
+      "detail": "Focusing on software analysis, design, and development, databases, and emerging technologies.",
+      "year": "2024 - 2028"
+    },
+    "2": {
+      "title": "Software Programming Technologist",
+      "institution": "SENA",
+      "detail": "Practical training in web and desktop application development (Java, PHP) and database management (MySQL).",
+      "year": "2018 - 2019"
+    },
+    "3": {
+      "title": "Multimedia Design and Integration Technician",
+      "institution": "SENA",
+      "detail": "Developed skills in graphic design, digital animation, and audiovisual production.",
+      "year": "2016 - 2017"
+    }
+  },
+  "training": {
+    "title": "Training",
+    "subtitle": "Courses and certifications",
+    "1": { "name": "Fundamentals of Artificial Intelligence (AI)", "issuer": "Big School", "date": "2025" },
+    "status": {
+      "current": "Current",
+      "valid": "Valid",
+      "expired": "Expired"
+    },
+    "2": { "name": "Cybersecurity", "issuer": "IngeLearn", "date": "2025" },
+    "3": { "name": "Programming in Python", "issuer": "Talento Tech", "date": "2024" },
+    "4": { "name": "Data Analysis", "issuer": "SENA", "date": "2021" },
+    "5": { "name": "Customer Service", "issuer": "SENA", "date": "2020" },
+    "6": { "name": "SQL Fundamentals", "issuer": "SENA", "date": "2020" },
+    "7": { "name": "Programming Fundamentals", "issuer": "SENA", "date": "2019" }
+  },
+  "services": {
+    "title": "Services",
+    "subtitle": "What I can offer",
+    "1": {
+      "title": "FullStack Web Development",
+      "description": "Building robust and scalable web applications, covering backend development (PHP, Java, Python) to frontend implementation (Angular, JavaScript, HTML5, CSS3) and database optimization (SQL, Oracle, MySQL).",
+      "features": ["Backend & Frontend Development", "RESTful APIs", "SQL/NoSQL Databases", "Performance Optimization"]
+    },
+    "2": {
+      "title": "Web Interface Design & Implementation",
+      "description": "Designing and developing modern, intuitive, and responsive user interfaces (UI) with Angular and Bootstrap, focused on enhancing user experience (UX).",
+      "features": ["Angular & TypeScript Development", "Responsive Design (Bootstrap, Material)", "UX/UI Optimization", "Frontend Service Integration"]
+    },
+    "3": {
+      "title": "Database Management & Optimization",
+      "description": "Administration, optimization, and consulting for relational databases (MySQL, Oracle, SQL Server). Expertise in migrations, SQL query optimization, and schema design for high availability and performance.",
+      "features": ["Database Design & Modeling", "SQL Query Optimization", "Data Migration (MySQL/Oracle)", "Stored Procedures & Triggers"]
+    },
+    "4": {
+      "title": "Technical Support & Application Maintenance",
+      "description": "Comprehensive technical support and application maintenance, including error diagnosis, incident management (ITSM), user problem resolution, and ensuring operational continuity.",
+      "features": ["Level 1/2 Support", "Incident Management (ITSM)", "Technical Troubleshooting", "Diagnosis & Maintenance"]
+    },
+    "5": {
+      "title": "IT Consulting & Support",
+      "description": "Technology advisory and support in the implementation and management of software solutions, including CRM and ITSM, to optimize business processes.",
+      "features": ["IT Requirements Analysis", "CRM/ITSM Implementation", "Process Optimization", "User Support"]
+    },
+    "6": {
+      "title": "Backend Development & Maintenance",
+      "description": "Development and maintenance of business logic and backend APIs using technologies like Java and PHP. Experience in performance optimization and ensuring data integrity.",
+      "features": ["Java & PHP Development", "RESTful API Creation", "Business Logic Optimization", "System Integration"]
+    },
+    "7": {
+      "title": "Automation & Scripting",
+      "description": "Automating repetitive tasks and processes through scripting (e.g., SQL, basic Shell) to improve operational efficiency and reduce manual errors.",
+      "features": ["Task Automation", "SQL / Shell Scripting", "Process Optimization", "Reduction of Manual Errors"]
+    },
+    "8": {
+      "title": "AI Adoption Support",
+      "description": "Assistance in exploring and installing Artificial Intelligence tools for local development, facilitating the integration of AI capabilities into software projects.",
+      "features": ["AI Tool Installation (Ollama, etc.)", "Local Implementation Support", "Use Case Exploration"]
+    },
+    "9": {
+      "title": "General Technology Consulting",
+      "description": "Comprehensive technology advisory for selecting, implementing, and optimizing software solutions tailored to specific business needs.",
+      "features": ["Requirements Analysis", "Solution Recommendation", "Implementation Planning", "System Optimization"]
+    }
+  },
+  "stats": {
+    "experience": "Years Experience",
+    "projects": "Projects",
+    "certifications": "Certifications",
+    "technologies": "Technologies"
+  },
+  "footer": {
+    "tagline": "Crafting code with 8-bit passion",
+    "copyright": "All rights reserved.",
+    "builtWith": "Built with Angular & Retro Gaming passion"
+  },
+  "a11y": {
+    "skip": "Skip to main content",
+    "navToggle": "Toggle navigation"
+  },
+  "timeline": {
+    "present": "Present"
+  },
+  "language": {
+    "toggle": "Español"
+  },
+  "contact": {
+    "title": "Contact",
+    "subtitle": "Get in touch",
+    "heading": "Let's Work Together",
+    "text": "Have a project in mind or just want to say hi? Fill out the form and I'll get back to you as soon as possible.",
+    "location": "Calarcá, Quindío, Colombia",
+    "availability": "Available for freelance & full-time",
+    "name": "Name",
+    "email": "Email",
+    "message": "Message",
+    "nameLabel": "Name",
+    "namePlaceholder": "Your name",
+    "emailLabel": "Email",
+    "emailPlaceholder": "your@email.com",
+    "subjectLabel": "Subject",
+    "subjectPlaceholder": "What is this about?",
+    "messageLabel": "Message",
+    "messagePlaceholder": "Your message here...",
+    "send": "Send Message",
+    "sending": "Sending...",
+    "success": "Message sent successfully!",
+    "error": "Error sending message. Please try again."
+  }
+}
